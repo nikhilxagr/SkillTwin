@@ -369,8 +369,8 @@ export const SignupView: React.FC<SignupViewProps> = ({ onNavigate, onSignupSucc
             <span className="w-2 h-2 rounded-full bg-brand-blue"></span>
             <span>SkillTwin Workspace</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Create your developer profile.
+          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+            Create your developer profile
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Quantify your engineering skills with verified real-world evidence.
