@@ -42,7 +42,7 @@ describe("SkillTwin Clean Production Shell & UI Views", () => {
     fireEvent.click(signInBtn);
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /Welcome back/i })).toBeDefined();
+      expect(screen.getByRole("heading", { name: /Sign in to SkillTwin/i })).toBeDefined();
       expect(screen.getByPlaceholderText(/name@example\.com/i)).toBeDefined();
     });
   });
@@ -54,7 +54,7 @@ describe("SkillTwin Clean Production Shell & UI Views", () => {
     fireEvent.click(getStartedBtns[0]);
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /Welcome back/i })).toBeDefined();
+      expect(screen.getByRole("heading", { name: /Sign in to SkillTwin/i })).toBeDefined();
     });
 
     const switchToSignupBtn = screen.getByTestId("switch-to-signup-btn");
