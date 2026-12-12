@@ -288,8 +288,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onNavigate, onLoginSuccess
             <span className="w-2 h-2 rounded-full bg-brand-blue"></span>
             <span>SkillTwin Workspace</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Welcome back
+          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+            Sign in to SkillTwin
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Sign in to access your developer career intelligence workspace.
