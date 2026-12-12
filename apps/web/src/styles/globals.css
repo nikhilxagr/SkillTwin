@@ -190,10 +190,8 @@ code, pre, .font-mono {
 .nav-section-label {
   padding: 24px 16px 8px;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .nav-list {
