@@ -4,6 +4,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   AlertTriangle,
+  XCircle,
   ArrowRight,
   Layers,
   GitCompare,
@@ -65,11 +66,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterApp }) => {
           <span>Evidence-First Career Intelligence</span>
         </div>
 
-        <div className="text-[11px] sm:text-xs uppercase tracking-widest font-bold text-content-secondary mb-2">
+        <div className="text-xs font-medium text-content-secondary mb-2">
           SkillTwin
         </div>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-brand-navy mb-4 leading-tight break-words">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-brand-navy mb-4 leading-tight break-words">
           Understand your skills. <br className="hidden sm:inline" />
           <span className="text-brand-blue">Match them to the right opportunities.</span>
         </h1>
@@ -96,7 +97,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterApp }) => {
       {/* Simple Product Workflow */}
       <section className="max-w-6xl mx-auto mb-16 md:mb-20">
         <div className="text-center mb-8">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-content-secondary mb-1">
+          <h2 className="text-xs font-medium text-content-secondary mb-1">
             Product Workflow
           </h2>
           <p className="text-lg sm:text-xl font-bold text-brand-navy">
@@ -268,30 +269,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterApp }) => {
           <div className="p-3.5 bg-surface-subtle rounded border border-border-subtle">
             <div className="flex justify-between items-center mb-1.5">
               <span className="font-semibold text-xs text-content-primary">React.js</span>
-              <Badge variant="match">MATCH • Strong</Badge>
+              <Badge variant="match">Match · Strong</Badge>
             </div>
-            <p className="text-xs text-content-secondary leading-relaxed">
-              ✓ Listed in resume • Used in 2 major production projects • Component architecture demonstrated.
+            <p className="text-xs text-content-secondary leading-relaxed flex items-start gap-2">
+              <CheckCircle2 size={14} strokeWidth={1.5} className="text-status-success shrink-0 mt-0.5" />
+              <span>Listed in resume • Used in 2 major production projects • Component architecture demonstrated.</span>
             </p>
           </div>
 
           <div className="p-3.5 bg-surface-subtle rounded border border-border-subtle">
             <div className="flex justify-between items-center mb-1.5">
               <span className="font-semibold text-xs text-content-primary">Docker</span>
-              <Badge variant="gap">CRITICAL GAP</Badge>
+              <Badge variant="gap">Critical Gap</Badge>
             </div>
-            <p className="text-xs text-content-secondary leading-relaxed">
-              ⚠ Listed in skills list; production container configuration or Dockerfiles not demonstrated.
+            <p className="text-xs text-content-secondary leading-relaxed flex items-start gap-2">
+              <AlertTriangle size={14} strokeWidth={1.5} className="text-status-warning shrink-0 mt-0.5" />
+              <span>Listed in skills list; production container configuration or Dockerfiles not demonstrated.</span>
             </p>
           </div>
 
           <div className="p-3.5 bg-surface-subtle rounded border border-border-subtle">
             <div className="flex justify-between items-center mb-1.5">
               <span className="font-semibold text-xs text-content-primary">Automated Testing</span>
-              <Badge variant="gap">NOT DEMONSTRATED</Badge>
+              <Badge variant="gap">Not Demonstrated</Badge>
             </div>
-            <p className="text-xs text-content-secondary leading-relaxed">
-              ✗ Required for Senior role; unit or integration test suites not demonstrated in candidate evidence.
+            <p className="text-xs text-content-secondary leading-relaxed flex items-start gap-2">
+              <XCircle size={14} strokeWidth={1.5} className="text-status-error shrink-0 mt-0.5" />
+              <span>Required for Senior role; unit or integration test suites not demonstrated in candidate evidence.</span>
             </p>
           </div>
         </div>
