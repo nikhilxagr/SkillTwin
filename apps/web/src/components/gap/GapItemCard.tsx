@@ -99,7 +99,7 @@ export const GapItemCard: React.FC<GapItemCardProps> = ({ item }) => {
         }}
       >
         <div>
-          <span style={{ fontSize: "11px", color: "var(--text-secondary)", textTransform: "uppercase", fontWeight: 600 }}>
+          <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 500 }}>
             Demonstrated Level
           </span>
           <div
@@ -120,7 +120,7 @@ export const GapItemCard: React.FC<GapItemCardProps> = ({ item }) => {
         <ArrowRight size={13} style={{ color: "var(--text-muted)" }} />
 
         <div>
-          <span style={{ fontSize: "11px", color: "var(--text-secondary)", textTransform: "uppercase", fontWeight: 600 }}>
+          <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 500 }}>
             Job Required Level
           </span>
           <div style={{ fontWeight: 700, color: "var(--color-primary-blue)" }}>{item.requiredProficiency}</div>
@@ -155,10 +155,8 @@ export const GapItemCard: React.FC<GapItemCardProps> = ({ item }) => {
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <span
               style={{
-                fontSize: "11px",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.03em",
+                fontSize: "12px",
+                fontWeight: 600,
                 color:
                   item.priority === "Critical"
                     ? "var(--color-gap)"
