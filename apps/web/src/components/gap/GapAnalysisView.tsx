@@ -135,7 +135,7 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-5">
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-              <span style={{ fontSize: "12px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+              <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                 Role Alignment Score
               </span>
               <Badge variant={report.summary.alignmentRating === "Strong" ? "match" : "partial"}>
@@ -143,7 +143,7 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
               </Badge>
             </div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "10px", marginBottom: "10px" }}>
-              <span className="font-mono" style={{ fontSize: "44px", fontWeight: 800, color: "var(--text-primary)" }}>
+              <span className="font-mono tabular-nums" style={{ fontSize: "44px", fontWeight: 600, color: "var(--text-primary)" }}>
                 {report.summary.alignmentScore}%
               </span>
               <span style={{ fontSize: "13px", color: "var(--text-muted)" }}>
@@ -268,14 +268,14 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
             transition: "all 0.15s ease",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#10b981", fontSize: "11px", fontWeight: 700, textTransform: "uppercase" }}>
-            <CheckCircle2 size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#16a34a", fontSize: "12px", fontWeight: 600 }}>
+            <CheckCircle2 size={14} strokeWidth={1.5} />
             <span>Strong Matches</span>
           </div>
-          <div style={{ fontSize: "22px", fontWeight: 800, color: "#10b981", marginTop: "4px" }}>
+          <div className="tabular-nums" style={{ fontSize: "22px", fontWeight: 600, color: "#16a34a", marginTop: "4px" }}>
             {report.summary.matchCount}
           </div>
-          <div style={{ fontSize: "11.5px", color: "var(--text-muted)" }}>Full requirement met</div>
+          <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Full requirement met</div>
         </div>
 
         <div
@@ -286,17 +286,17 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
             borderRadius: "8px",
             border: selectedFilter === "PARTIAL" ? "2px solid #f59e0b" : "1px solid rgba(245, 158, 11, 0.25)",
             cursor: "pointer",
-            transition: "all 0.15s ease",
+            transition: "border-color 0.15s ease",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#f59e0b", fontSize: "11px", fontWeight: 700, textTransform: "uppercase" }}>
-            <TrendingUp size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#b45309", fontSize: "12px", fontWeight: 600 }}>
+            <TrendingUp size={14} strokeWidth={1.5} />
             <span>Partial Matches</span>
           </div>
-          <div style={{ fontSize: "22px", fontWeight: 800, color: "#f59e0b", marginTop: "4px" }}>
+          <div className="tabular-nums" style={{ fontSize: "22px", fontWeight: 600, color: "#b45309", marginTop: "4px" }}>
             {report.summary.partialCount}
           </div>
-          <div style={{ fontSize: "11.5px", color: "var(--text-muted)" }}>Lower proficiency</div>
+          <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Lower proficiency</div>
         </div>
 
         <div
@@ -307,17 +307,17 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
             borderRadius: "8px",
             border: selectedFilter === "GAP" ? "2px solid #ef4444" : "1px solid rgba(239, 68, 68, 0.25)",
             cursor: "pointer",
-            transition: "all 0.15s ease",
+            transition: "border-color 0.15s ease",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#ef4444", fontSize: "11px", fontWeight: 700, textTransform: "uppercase" }}>
-            <AlertCircle size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#dc2626", fontSize: "12px", fontWeight: 600 }}>
+            <AlertCircle size={14} strokeWidth={1.5} />
             <span>Critical Gaps</span>
           </div>
-          <div style={{ fontSize: "22px", fontWeight: 800, color: "#ef4444", marginTop: "4px" }}>
+          <div className="tabular-nums" style={{ fontSize: "22px", fontWeight: 600, color: "#dc2626", marginTop: "4px" }}>
             {report.summary.criticalGapCount}
           </div>
-          <div style={{ fontSize: "11.5px", color: "var(--text-muted)" }}>Missing mandatory</div>
+          <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Missing mandatory</div>
         </div>
 
         <div
@@ -328,17 +328,17 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
             borderRadius: "8px",
             border: selectedFilter === "WEAK_EVIDENCE" ? "2px solid #eab308" : "1px solid rgba(234, 179, 8, 0.25)",
             cursor: "pointer",
-            transition: "all 0.15s ease",
+            transition: "border-color 0.15s ease",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#eab308", fontSize: "11px", fontWeight: 700, textTransform: "uppercase" }}>
-            <HelpCircle size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#b45309", fontSize: "12px", fontWeight: 600 }}>
+            <HelpCircle size={14} strokeWidth={1.5} />
             <span>Weak Evidence</span>
           </div>
-          <div style={{ fontSize: "22px", fontWeight: 800, color: "#eab308", marginTop: "4px" }}>
+          <div className="tabular-nums" style={{ fontSize: "22px", fontWeight: 600, color: "#b45309", marginTop: "4px" }}>
             {report.summary.weakEvidenceCount}
           </div>
-          <div style={{ fontSize: "11.5px", color: "var(--text-muted)" }}>Needs corroboration</div>
+          <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Needs corroboration</div>
         </div>
 
         <div
@@ -349,17 +349,17 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
             borderRadius: "8px",
             border: selectedFilter === "OPTIONAL_GAP" ? "2px solid #64748b" : "1px solid rgba(100, 116, 139, 0.25)",
             cursor: "pointer",
-            transition: "all 0.15s ease",
+            transition: "border-color 0.15s ease",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#94a3b8", fontSize: "11px", fontWeight: 700, textTransform: "uppercase" }}>
-            <Star size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "var(--text-secondary)", fontSize: "12px", fontWeight: 600 }}>
+            <Star size={14} strokeWidth={1.5} />
             <span>Optional Skills</span>
           </div>
-          <div style={{ fontSize: "22px", fontWeight: 800, color: "#94a3b8", marginTop: "4px" }}>
+          <div className="tabular-nums" style={{ fontSize: "22px", fontWeight: 600, color: "var(--text-secondary)", marginTop: "4px" }}>
             {report.summary.optionalGapCount}
           </div>
-          <div style={{ fontSize: "11.5px", color: "var(--text-muted)" }}>Preferred / nice-to-have</div>
+          <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Preferred / nice-to-have</div>
         </div>
       </div>
 
@@ -377,7 +377,10 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
           onClick={() => setSelectedFilter("GAP")}
           style={{ color: selectedFilter === "GAP" ? "var(--color-gap)" : undefined }}
         >
-          🔴 Critical Gaps ({report.summary.criticalGapCount})
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
+            <span>Critical Gaps ({report.summary.criticalGapCount})</span>
+          </span>
         </button>
 
         <button
@@ -385,7 +388,10 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
           onClick={() => setSelectedFilter("PARTIAL")}
           style={{ color: selectedFilter === "PARTIAL" ? "var(--color-partial)" : undefined }}
         >
-          🟠 Partial Gaps ({report.summary.partialCount})
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <span className="w-2 h-2 rounded-full bg-amber-600 inline-block" />
+            <span>Partial Gaps ({report.summary.partialCount})</span>
+          </span>
         </button>
 
         <button
@@ -393,7 +399,10 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
           onClick={() => setSelectedFilter("WEAK_EVIDENCE")}
           style={{ color: selectedFilter === "WEAK_EVIDENCE" ? "var(--color-weak)" : undefined }}
         >
-          🟡 Weak Evidence ({report.summary.weakEvidenceCount})
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <span className="w-2 h-2 rounded-full bg-yellow-500 inline-block" />
+            <span>Weak Evidence ({report.summary.weakEvidenceCount})</span>
+          </span>
         </button>
 
         <button
@@ -401,14 +410,20 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
           onClick={() => setSelectedFilter("MATCH")}
           style={{ color: selectedFilter === "MATCH" ? "var(--color-match)" : undefined }}
         >
-          🟢 Strong Matches ({report.summary.matchCount})
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <span className="w-2 h-2 rounded-full bg-emerald-600 inline-block" />
+            <span>Strong Matches ({report.summary.matchCount})</span>
+          </span>
         </button>
 
         <button
           className={`tab-btn ${selectedFilter === "OPTIONAL_GAP" ? "active" : ""}`}
           onClick={() => setSelectedFilter("OPTIONAL_GAP")}
         >
-          ⚪ Optional Gaps ({report.summary.optionalGapCount})
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <span className="w-2 h-2 rounded-full bg-neutral-400 inline-block" />
+            <span>Optional Gaps ({report.summary.optionalGapCount})</span>
+          </span>
         </button>
       </div>
 
