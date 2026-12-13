@@ -4,7 +4,6 @@ import {
   Play,
   Download,
   RefreshCw,
-  Sparkles,
   CheckCircle2,
   AlertTriangle,
   ExternalLink,
@@ -403,7 +402,7 @@ export const LatexStudioView: React.FC<LatexStudioViewProps> = ({
               title="Re-generate LaTeX code from your SkillTwin profile & tailored bullets"
               data-testid="sync-profile-btn"
             >
-              <Sparkles size={14} className="text-blue-600" />
+              <RefreshCw size={14} strokeWidth={1.5} className="text-blue-600" />
               <span>Sync from Profile</span>
             </button>
 
@@ -498,31 +497,34 @@ export const LatexStudioView: React.FC<LatexStudioViewProps> = ({
               }`}
               data-testid="template-jakes-btn"
             >
-              <span>📄 Jake's Resume (Standard)</span>
+              <FileText size={14} strokeWidth={1.5} />
+              <span>Jake's Resume (Standard)</span>
             </button>
 
             <button
               onClick={() => handleTemplateChange("minimal-ats")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                 templateId === "minimal-ats"
                   ? "bg-blue-600 text-white shadow-sm"
                   : "bg-slate-100 hover:bg-slate-200 text-content-secondary"
               }`}
               data-testid="template-minimal-btn"
             >
-              <span>📑 Minimalist Swiss (Clean)</span>
+              <FileCode size={14} strokeWidth={1.5} />
+              <span>Minimalist Swiss (Clean)</span>
             </button>
 
             <button
               onClick={() => handleTemplateChange("executive-standard")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                 templateId === "executive-standard"
                   ? "bg-blue-600 text-white shadow-sm"
                   : "bg-slate-100 hover:bg-slate-200 text-content-secondary"
               }`}
               data-testid="template-executive-btn"
             >
-              <span>💼 Executive Standard (Leadership)</span>
+              <ShieldCheck size={14} strokeWidth={1.5} />
+              <span>Executive Standard (Leadership)</span>
             </button>
           </div>
 
