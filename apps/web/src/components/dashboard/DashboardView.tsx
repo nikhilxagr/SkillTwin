@@ -15,7 +15,6 @@ import {
   Award,
   Zap,
   RotateCcw,
-  Sparkles,
   Info,
   Check,
   ChevronRight,
@@ -63,8 +62,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   if (!matrix) {
     return (
       <EmptyState
-        icon={<Upload size={24} />}
-        title="Your developer profile is ready to build."
+        icon={<Upload size={24} strokeWidth={1.5} />}
+        title="Your developer profile is ready to build"
         description="Upload your resume to generate your evidence-based skill matrix, gap analyses, and target job readiness."
         actionText="Upload Resume"
         onAction={() => onNavigate("resume_upload")}
@@ -155,18 +154,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex flex-col gap-1 max-w-2xl">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-bold text-slate-800">
-              Hello, {currentUser?.name?.split(" ")[0] || candidateName.split(" ")[0]}
+            <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 inline-flex items-center gap-1.5">
+              <Target size={13} strokeWidth={1.5} /> Target Benchmark
             </span>
-            <span className="text-slate-300">•</span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 inline-flex items-center gap-1">
-              <Target size={12} /> Target Benchmark
-            </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 tabular-nums">
               Evaluated {new Date(report.evaluatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
             </span>
           </div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight" data-testid="dashboard-title">
+          <h1 className="text-xl font-semibold text-slate-900 tracking-tight" data-testid="dashboard-title">
             Career Readiness: {targetRole}
           </h1>
           <p className="text-xs text-slate-600 leading-relaxed">
@@ -223,7 +218,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="lg:col-span-4 bg-white border border-slate-200 rounded-lg p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-medium text-slate-500">
                 Overall Career Readiness
               </span>
               <Badge variant={getRatingBadgeVariant(report.overallRating)}>
@@ -232,10 +227,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             <div className="flex items-baseline gap-2 my-2">
-              <span className="text-4xl font-extrabold text-blue-600 tracking-tight" data-testid="readiness-score-value">
+              <span className="text-4xl font-semibold text-blue-600 tracking-tight tabular-nums" data-testid="readiness-score-value">
                 {report.overallScore}
               </span>
-              <span className="text-lg font-semibold text-slate-400">/ 100</span>
+              <span className="text-lg font-medium text-slate-400 tabular-nums">/ 100</span>
             </div>
 
             <ProgressBar value={report.overallScore} color="#2563EB" />
@@ -270,7 +265,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-400 mt-4 leading-normal font-mono bg-slate-50 p-2 rounded border border-slate-100">
+          <p className="text-xs text-slate-500 mt-4 leading-normal font-mono bg-slate-50 p-2 rounded border border-slate-100">
             Formula: {report.scoreBreakdown.formula}
           </p>
         </div>
@@ -279,7 +274,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="lg:col-span-8 bg-blue-50/60 border border-blue-200 rounded-lg p-5 flex flex-col justify-between shadow-sm">
           <div>
             <div className="flex items-center gap-2 mb-2 text-blue-900 font-semibold text-sm">
-              <Sparkles size={16} className="text-blue-600" />
+              <ShieldCheck size={16} strokeWidth={1.5} className="text-blue-600" />
               <span>Readiness Executive Assessment</span>
             </div>
             <p className="text-sm text-slate-700 leading-relaxed mb-4" data-testid="readiness-executive-summary">
@@ -289,22 +284,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-blue-200/70">
             <div className="bg-white/80 p-3 rounded border border-blue-100">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 block mb-0.5">
+              <span className="text-xs font-medium text-slate-500 block mb-0.5">
                 Skills Tracked
               </span>
-              <span className="text-lg font-bold text-slate-900">
+              <span className="text-lg font-semibold text-slate-900 tabular-nums">
                 {matrix.summary.totalSkills}
               </span>
-              <span className="text-xs text-slate-500 block">
+              <span className="text-xs text-slate-500 block tabular-nums">
                 {matrix.summary.demonstratedCount} demonstrated
               </span>
             </div>
 
             <div className="bg-white/80 p-3 rounded border border-blue-100">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 block mb-0.5">
+              <span className="text-xs font-medium text-slate-500 block mb-0.5">
                 Role Alignment
               </span>
-              <span className="text-lg font-bold text-blue-600">
+              <span className="text-lg font-semibold text-blue-600 tabular-nums">
                 {gapReport ? `${gapReport.summary.alignmentScore}%` : `${report.overallScore}%`}
               </span>
               <span className="text-xs text-slate-500 block">
@@ -313,22 +308,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             <div className="bg-white/80 p-3 rounded border border-blue-100">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 block mb-0.5">
+              <span className="text-xs font-medium text-slate-500 block mb-0.5">
                 Required Coverage
               </span>
-              <span className="text-lg font-bold text-slate-900">
+              <span className="text-lg font-semibold text-slate-900 tabular-nums">
                 {report.skillCoverage.requiredPercentage}%
               </span>
-              <span className="text-xs text-slate-500 block">
+              <span className="text-xs text-slate-500 block tabular-nums">
                 {report.skillCoverage.requiredCovered} of {report.skillCoverage.requiredTotal} skills
               </span>
             </div>
 
             <div className="bg-white/80 p-3 rounded border border-blue-100">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 block mb-0.5">
+              <span className="text-xs font-medium text-slate-500 block mb-0.5">
                 Critical Gaps
               </span>
-              <span className="text-lg font-bold text-red-600">
+              <span className="text-lg font-semibold text-red-600 tabular-nums">
                 {report.skillCoverage.criticalGapsCount}
               </span>
               <span className="text-xs text-slate-500 block">
@@ -646,8 +641,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </div>
 
                 <div className="flex flex-col gap-1.5 mb-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    Recommended Implementation Steps:
+                  <span className="text-xs font-medium text-slate-500">
+                    Recommended Implementation Steps
                   </span>
                   {action.actionSteps.map((step, idx) => (
                     <div key={idx} className="flex items-start gap-1.5 text-xs text-slate-700">
@@ -663,7 +658,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   {action.relatedSkills.map((s) => (
                     <span
                       key={s}
-                      className="text-[10px] bg-slate-200/70 text-slate-700 px-1.5 py-0.5 rounded font-medium"
+                      className="text-xs bg-slate-200/70 text-slate-700 px-2 py-0.5 rounded font-medium"
                     >
                       {s}
                     </span>
