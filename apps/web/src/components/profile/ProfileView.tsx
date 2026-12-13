@@ -3,7 +3,7 @@ import {
   User,
   Mail,
   Briefcase,
-  Sparkles,
+  Target,
   ShieldCheck,
   CheckCircle2,
   AlertTriangle,
@@ -280,7 +280,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" data-testid="profile-name">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight" data-testid="profile-name">
                   {name || "Developer Profile"}
                 </h1>
                 {currentUser?.emailVerified ? (
@@ -418,7 +418,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           ) : (
             <div className="space-y-4">
               <div>
-                <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                <div className="text-xs font-medium text-slate-500 mb-1.5">
                   Professional Headline
                 </div>
                 <p className="text-base text-slate-900 font-semibold" data-testid="profile-headline-display">
@@ -427,7 +427,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </div>
 
               <div>
-                <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                <div className="text-xs font-medium text-slate-500 mb-1.5">
                   Bio
                 </div>
                 <p className="text-sm text-slate-700 leading-relaxed max-w-2xl" data-testid="profile-bio-display">
@@ -448,7 +448,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2.5">
+              <h2 className="text-lg sm:text-xl font-semibold text-slate-900 flex items-center gap-2.5">
                 <Globe size={20} className="text-brand-blue" />
                 <span>Public "Verified Twin" Recruiter Dossier</span>
               </h2>
@@ -484,7 +484,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               data-testid="copy-twin-link-btn"
             >
               {copiedLink ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
-              <span>{copiedLink ? "Copied!" : "Copy Link"}</span>
+              <span>{copiedLink ? "Copied" : "Copy Link"}</span>
             </button>
 
             <button
@@ -580,7 +580,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
           {/* Privacy & Feature Toggles Grid */}
           <div>
-            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
+            <div className="text-xs font-medium text-slate-500 mb-3">
               Dossier Privacy & Recruiter Tools
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -617,8 +617,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               {/* Toggle: Recruiter JD Matcher */}
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-start justify-between gap-4">
                 <div className="pr-2">
-                  <div className="text-sm font-bold text-slate-950 flex items-center gap-2">
-                    <Sparkles size={16} className="text-purple-600" />
+                  <div className="text-sm font-semibold text-slate-950 flex items-center gap-2">
+                    <Target size={16} strokeWidth={1.5} className="text-brand-blue" />
                     <span>Recruiter JD Match Simulator</span>
                   </div>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -630,8 +630,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   role="switch"
                   aria-checked={allowRecruiterJdMatch}
                   onClick={() => setAllowRecruiterJdMatch(!allowRecruiterJdMatch)}
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-purple-600 ${
-                    allowRecruiterJdMatch ? "bg-purple-600" : "bg-slate-300"
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-blue ${
+                    allowRecruiterJdMatch ? "bg-brand-blue" : "bg-slate-300"
                   }`}
                   data-testid="toggle-recruiter-matcher"
                 >
@@ -820,7 +820,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm" data-testid="connected-accounts-card">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2.5">
+            <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2.5">
               <Link2 size={20} className="text-brand-blue" />
               <span>Connected Accounts & Social Login</span>
             </h2>
