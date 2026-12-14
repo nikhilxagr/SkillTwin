@@ -12,12 +12,7 @@ import {
   Copy,
   Download,
   RotateCcw,
-  Sparkles as _NoSparkles, // Banned - will not use
   Layers,
-  ChevronRight,
-  Briefcase,
-  GitBranch,
-  Terminal,
   Save,
   CheckCheck,
   FileCode,
@@ -479,12 +474,12 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px" }}>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-                <span style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-primary-blue)" }}>
+                <span style={{ fontSize: "12px", fontWeight: 500, color: "var(--color-primary-blue)" }}>
                   Alignment Analysis
                 </span>
                 <Badge variant="match">Verified Signal Elevation</Badge>
               </div>
-              <h3 style={{ fontSize: "18px", fontWeight: 700, color: "var(--color-deep-navy)" }}>
+              <h3 style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-deep-navy)" }}>
                 Alignment Summary
               </h3>
               <p style={{ fontSize: "13.5px", color: "var(--text-secondary)", marginTop: "2px" }}>
@@ -505,21 +500,21 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
               }}
             >
               <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                <div style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                   Master Baseline
                 </div>
-                <div style={{ fontSize: "20px", fontWeight: 800, color: "var(--text-secondary)" }}>
+                <div className="tabular-nums" style={{ fontSize: "20px", fontWeight: 600, color: "var(--text-secondary)" }}>
                   {tailoredResume.alignmentSummary.matchScoreOriginal}%
                 </div>
               </div>
 
-              <ArrowRight size={18} style={{ color: "var(--color-primary-blue)" }} />
+              <ArrowRight size={18} strokeWidth={1.5} style={{ color: "var(--color-primary-blue)" }} />
 
               <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: "11px", color: "var(--color-match)", textTransform: "uppercase", fontWeight: 700 }}>
+                <div style={{ fontSize: "12px", color: "var(--color-match)", fontWeight: 600 }}>
                   Tailored Match
                 </div>
-                <div style={{ fontSize: "22px", fontWeight: 800, color: "var(--color-match)" }}>
+                <div className="tabular-nums" style={{ fontSize: "22px", fontWeight: 600, color: "var(--color-match)" }}>
                   {tailoredResume.alignmentSummary.matchScoreTailored}%
                 </div>
               </div>
@@ -539,34 +534,34 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
             }}
           >
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--color-primary-blue)" }}>
+              <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-primary-blue)" }}>
                 {tailoredResume.alignmentSummary.skillsPrioritizedCount}
               </div>
-              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Core Skills Prioritized</div>
+              <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Core Skills Prioritized</div>
             </div>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--color-match)" }}>
+              <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-match)" }}>
                 {tailoredResume.alignmentSummary.projectsPrioritizedCount}
               </div>
-              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Projects Reordered</div>
+              <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Projects Reordered</div>
             </div>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--color-primary-blue)" }}>
+              <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-primary-blue)" }}>
                 {tailoredResume.alignmentSummary.bulletsImprovedCount}
               </div>
-              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Bullets Improved</div>
+              <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Bullets Improved</div>
             </div>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--color-partial)" }}>
+              <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-partial)" }}>
                 {tailoredResume.alignmentSummary.irrelevantItemsDeemphasizedCount}
               </div>
-              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Distractions Pruned</div>
+              <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Distractions Pruned</div>
             </div>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--color-gap)" }}>
+              <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-gap)" }}>
                 {tailoredResume.alignmentSummary.missingEvidenceCount}
               </div>
-              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Missing Gaps Flagged</div>
+              <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Missing Gaps Flagged</div>
             </div>
           </div>
 
@@ -574,15 +569,14 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
           <div>
             <span
               style={{
-                fontSize: "11.5px",
+                fontSize: "12px",
                 color: "var(--text-muted)",
-                textTransform: "uppercase",
-                fontWeight: 700,
+                fontWeight: 500,
                 display: "block",
                 marginBottom: "8px",
               }}
             >
-              Why this tailored version is better aligned:
+              Why this tailored version is better aligned
             </span>
             <ul style={{ margin: 0, paddingLeft: "20px", fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.6" }}>
               {tailoredResume.alignmentSummary.keyStrategicReasons.map((reason, idx) => (
@@ -705,7 +699,7 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
 
               {/* Master Professional Summary */}
               <div style={{ padding: "12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)" }}>
-                <span style={{ fontSize: "10.5px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
+                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500, display: "block", marginBottom: "4px" }}>
                   Master Summary
                 </span>
                 <div style={{ fontSize: "12.5px", color: "var(--text-secondary)", lineHeight: "1.4" }}>
@@ -716,7 +710,7 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
 
               {/* Master Skills Claimed */}
               <div style={{ padding: "12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)" }}>
-                <span style={{ fontSize: "10.5px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "6px" }}>
+                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500, display: "block", marginBottom: "6px" }}>
                   Master Skills ({masterResume?.skillsClaimed?.length || 12})
                 </span>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
@@ -752,7 +746,7 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
 
               {/* Master Experience Bullets */}
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <span style={{ fontSize: "10.5px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                   Master Experience & Deliverables
                 </span>
                 {(masterResume?.experience || []).map((exp, idx) => (
@@ -780,7 +774,7 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
 
               {/* Master Projects */}
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <span style={{ fontSize: "10.5px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                   Master Projects (Original Order)
                 </span>
                 {(masterResume?.projects || []).map((proj, idx) => (
@@ -923,15 +917,14 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
                   <div>
                     <span
                       style={{
-                        fontSize: "11px",
-                        fontWeight: 700,
+                        fontSize: "12px",
+                        fontWeight: 600,
                         color: "var(--color-primary-blue)",
-                        textTransform: "uppercase",
                         display: "block",
                         marginBottom: "6px",
                       }}
                     >
-                      🌟 Core Priority (Required & Target Stack)
+                      Core Priority (Required & Target Stack)
                     </span>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                       {tailoredResume.prioritizedSkills
@@ -1004,15 +997,14 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
                   <div>
                     <span
                       style={{
-                        fontSize: "11px",
-                        fontWeight: 700,
+                        fontSize: "12px",
+                        fontWeight: 500,
                         color: "var(--text-muted)",
-                        textTransform: "uppercase",
                         display: "block",
                         marginBottom: "6px",
                       }}
                     >
-                      💤 De-Emphasized Skills (Removed from prominent view to reduce noise)
+                      De-Emphasized Skills (Removed from prominent view to reduce noise)
                     </span>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                       {tailoredResume.prioritizedSkills
@@ -1312,15 +1304,15 @@ export const JobSpecificResumeView: React.FC<JobSpecificResumeViewProps> = ({
                         {/* Bullet Comparison */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                           <div style={{ padding: "8px", background: "var(--bg-subtle)", borderRadius: "4px", fontSize: "12px", color: "var(--text-muted)" }}>
-                            <span style={{ fontSize: "10px", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "2px" }}>
+                            <span style={{ fontSize: "12px", fontWeight: 500, display: "block", marginBottom: "2px" }}>
                               Original Master Phrasing
                             </span>
                             {bullet.originalBullet}
                           </div>
 
                           <div style={{ padding: "8px", background: "rgba(37, 99, 235, 0.04)", borderRadius: "4px", fontSize: "12px", color: "var(--color-deep-navy)", border: "1px solid rgba(37, 99, 235, 0.15)" }}>
-                            <span style={{ fontSize: "10px", color: "var(--color-primary-blue)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "2px" }}>
-                              💡 Tailored Phrasing
+                            <span style={{ fontSize: "12px", color: "var(--color-primary-blue)", fontWeight: 600, display: "block", marginBottom: "2px" }}>
+                              Tailored Phrasing
                             </span>
                             {isEditing ? (
                               <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
