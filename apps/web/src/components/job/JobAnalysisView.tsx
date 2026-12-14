@@ -171,8 +171,8 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
             border: "1px solid var(--border-subtle)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-muted)", fontSize: "11px", textTransform: "uppercase", fontWeight: 600 }}>
-            <Clock size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-muted)", fontSize: "12px", fontWeight: 500 }}>
+            <Clock size={14} strokeWidth={1.5} />
             <span>Experience Level</span>
           </div>
           <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--text-primary)", marginTop: "6px" }}>
@@ -192,11 +192,11 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
             border: "1px solid rgba(239, 68, 68, 0.25)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#f87171", fontSize: "11px", textTransform: "uppercase", fontWeight: 600 }}>
-            <AlertCircle size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#dc2626", fontSize: "12px", fontWeight: 500 }}>
+            <AlertCircle size={14} strokeWidth={1.5} />
             <span>Required (Must Haves)</span>
           </div>
-          <div style={{ fontSize: "19px", fontWeight: 700, color: "#f87171", marginTop: "6px" }}>
+          <div className="tabular-nums" style={{ fontSize: "19px", fontWeight: 600, color: "#dc2626", marginTop: "6px" }}>
             {job.requiredSkills.length} Mandatory Skills
           </div>
           <div style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: "2px" }}>
@@ -213,8 +213,8 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
             border: "1px solid rgba(96, 165, 250, 0.25)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-accent)", fontSize: "11px", textTransform: "uppercase", fontWeight: 600 }}>
-            <Star size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-accent)", fontSize: "12px", fontWeight: 500 }}>
+            <Star size={14} strokeWidth={1.5} />
             <span>Preferred (Nice-to-Have)</span>
           </div>
           <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--text-accent)", marginTop: "6px" }}>
@@ -234,8 +234,8 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
             border: "1px solid var(--border-subtle)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-muted)", fontSize: "11px", textTransform: "uppercase", fontWeight: 600 }}>
-            <GraduationCap size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-muted)", fontSize: "12px", fontWeight: 500 }}>
+            <GraduationCap size={14} strokeWidth={1.5} />
             <span>Education Requirement</span>
           </div>
           <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--text-primary)", marginTop: "6px", lineHeight: "1.3" }}>
@@ -255,8 +255,8 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
             border: "1px solid var(--border-subtle)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-muted)", fontSize: "11px", textTransform: "uppercase", fontWeight: 600 }}>
-            <Tag size={13} />
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--text-muted)", fontSize: "12px", fontWeight: 500 }}>
+            <Tag size={14} strokeWidth={1.5} />
             <span>Taxonomy Keywords</span>
           </div>
           <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--text-primary)", marginTop: "6px" }}>
@@ -647,7 +647,7 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
             <div>
-              <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 600 }}>
+              <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                 Experience Expectation
               </span>
               <p style={{ fontSize: "13.5px", color: "var(--text-primary)", fontWeight: 600, marginTop: "2px" }}>
@@ -657,7 +657,7 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
 
             {job.education && (
               <div>
-                <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 600 }}>
+                <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                   Education Expectation
                 </span>
                 <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginTop: "2px" }}>
@@ -667,7 +667,7 @@ export const JobAnalysisView: React.FC<JobAnalysisViewProps> = ({
             )}
 
             <div>
-              <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 600, display: "block", marginBottom: "6px" }}>
+              <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500, display: "block", marginBottom: "6px" }}>
                 Required Qualifications List ({job.qualifications?.length || 0})
               </span>
               {job.qualifications && job.qualifications.length > 0 ? (
