@@ -532,14 +532,13 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
           >
             <span
               style={{
-                fontSize: "11.5px",
-                fontWeight: 700,
+                fontSize: "12px",
+                fontWeight: 500,
                 color: "var(--text-muted)",
-                textTransform: "uppercase",
                 marginRight: "4px",
               }}
             >
-              Highlight Filter:
+              Highlight filter
             </span>
             <button
               onClick={() => setHighlightFilter("ALL")}
@@ -551,10 +550,11 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                 borderRadius: "6px",
                 fontSize: "12px",
                 cursor: "pointer",
-                fontWeight: highlightFilter === "ALL" ? 700 : 500,
+                fontWeight: highlightFilter === "ALL" ? 600 : 500,
               }}
+              className="tabular-nums"
             >
-              ALL ({highlightCounts.all})
+              All ({highlightCounts.all})
             </button>
             <button
               onClick={() => setHighlightFilter("MATCHED")}
@@ -566,10 +566,12 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                 borderRadius: "6px",
                 fontSize: "12px",
                 cursor: "pointer",
-                fontWeight: highlightFilter === "MATCHED" ? 700 : 500,
+                fontWeight: highlightFilter === "MATCHED" ? 600 : 500,
               }}
+              className="inline-flex items-center gap-1.5 tabular-nums"
             >
-              🟢 MATCHED ({highlightCounts.MATCHED})
+              <span className="w-2 h-2 rounded-full bg-emerald-600 inline-block" />
+              <span>Matched ({highlightCounts.MATCHED})</span>
             </button>
             <button
               onClick={() => setHighlightFilter("MISSING")}
@@ -581,10 +583,12 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                 borderRadius: "6px",
                 fontSize: "12px",
                 cursor: "pointer",
-                fontWeight: highlightFilter === "MISSING" ? 700 : 500,
+                fontWeight: highlightFilter === "MISSING" ? 600 : 500,
               }}
+              className="inline-flex items-center gap-1.5 tabular-nums"
             >
-              🔴 MISSING ({highlightCounts.MISSING})
+              <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
+              <span>Missing ({highlightCounts.MISSING})</span>
             </button>
             <button
               onClick={() => setHighlightFilter("WEAK_EVIDENCE")}
@@ -596,10 +600,12 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                 borderRadius: "6px",
                 fontSize: "12px",
                 cursor: "pointer",
-                fontWeight: highlightFilter === "WEAK_EVIDENCE" ? 700 : 500,
+                fontWeight: highlightFilter === "WEAK_EVIDENCE" ? 600 : 500,
               }}
+              className="inline-flex items-center gap-1.5 tabular-nums"
             >
-              🟡 WEAK EVIDENCE ({highlightCounts.WEAK_EVIDENCE})
+              <span className="w-2 h-2 rounded-full bg-amber-500 inline-block" />
+              <span>Weak Evidence ({highlightCounts.WEAK_EVIDENCE})</span>
             </button>
             <button
               onClick={() => setHighlightFilter("RELEVANT")}
@@ -611,10 +617,12 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                 borderRadius: "6px",
                 fontSize: "12px",
                 cursor: "pointer",
-                fontWeight: highlightFilter === "RELEVANT" ? 700 : 500,
+                fontWeight: highlightFilter === "RELEVANT" ? 600 : 500,
               }}
+              className="inline-flex items-center gap-1.5 tabular-nums"
             >
-              🔵 RELEVANT ({highlightCounts.RELEVANT})
+              <span className="w-2 h-2 rounded-full bg-blue-600 inline-block" />
+              <span>Relevant ({highlightCounts.RELEVANT})</span>
             </button>
             <button
               onClick={() => setHighlightFilter("RECOMMENDED")}
@@ -626,10 +634,12 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                 borderRadius: "6px",
                 fontSize: "12px",
                 cursor: "pointer",
-                fontWeight: highlightFilter === "RECOMMENDED" ? 700 : 500,
+                fontWeight: highlightFilter === "RECOMMENDED" ? 600 : 500,
               }}
+              className="inline-flex items-center gap-1.5 tabular-nums"
             >
-              🔵 RECOMMENDED ({highlightCounts.RELEVANT})
+              <span className="w-2 h-2 rounded-full bg-blue-600 inline-block" />
+              <span>Recommended ({highlightCounts.RELEVANT})</span>
             </button>
           </div>
 
@@ -677,22 +687,22 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--text-primary)" }}>
+                    <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--text-primary)" }}>
                       {optimization.originalResumeSummary?.sectionsPresent?.length || 5}
                     </div>
-                    <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Sections</div>
+                    <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Sections</div>
                   </div>
                   <div>
-                    <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--color-primary-blue)" }}>
+                    <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-primary-blue)" }}>
                       {optimization.originalResumeSummary?.bulletCount || 6}
                     </div>
-                    <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Bullets</div>
+                    <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Bullets</div>
                   </div>
                   <div>
-                    <div style={{ fontSize: "18px", fontWeight: 800, color: "var(--color-match)" }}>
+                    <div className="tabular-nums" style={{ fontSize: "18px", fontWeight: 600, color: "var(--color-match)" }}>
                       {optimization.originalResumeSummary?.skillsMentionedCount || 12}
                     </div>
-                    <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>Skills</div>
+                    <div style={{ fontSize: "12px", color: "var(--text-muted)" }}>Skills</div>
                   </div>
                 </div>
 
@@ -700,15 +710,14 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                 <div>
                   <span
                     style={{
-                      fontSize: "11px",
+                      fontSize: "12px",
                       color: "var(--text-muted)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
+                      fontWeight: 500,
                       display: "block",
                       marginBottom: "6px",
                     }}
                   >
-                    Detected Original Sections:
+                    Detected Original Sections
                   </span>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                     {(
@@ -742,15 +751,14 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                   <div>
                     <span
                       style={{
-                        fontSize: "11px",
+                        fontSize: "12px",
                         color: "var(--text-muted)",
-                        textTransform: "uppercase",
-                        fontWeight: 700,
+                        fontWeight: 500,
                         display: "block",
                         marginBottom: "4px",
                       }}
                     >
-                      Raw Text Excerpt:
+                      Raw Text Excerpt
                     </span>
                     <div
                       style={{
@@ -781,49 +789,49 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                   className={`tab-btn ${activeTab === "bullets" ? "active" : ""}`}
                   onClick={() => setActiveTab("bullets")}
                 >
-                  📝 Bullet Improvements ({optimization.bulletImprovements.length})
+                  Bullet Improvements ({optimization.bulletImprovements.length})
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "poorly_represented" ? "active" : ""}`}
                   onClick={() => setActiveTab("poorly_represented")}
                 >
-                  ⚠️ Weak Representation ({optimization.poorlyRepresentedSkills?.length || 0})
+                  Weak Representation ({optimization.poorlyRepresentedSkills?.length || 0})
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "keywords" ? "active" : ""}`}
                   onClick={() => setActiveTab("keywords")}
                 >
-                  🎯 Missing Keywords ({optimization.keywordCoverage.length})
+                  Missing Keywords ({optimization.keywordCoverage.length})
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "projects" ? "active" : ""}`}
                   onClick={() => setActiveTab("projects")}
                 >
-                  🚀 Project Enhancements ({optimization.projectImprovements?.length || 0})
+                  Project Enhancements ({optimization.projectImprovements?.length || 0})
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "sections" ? "active" : ""}`}
                   onClick={() => setActiveTab("sections")}
                 >
-                  📑 Section Advice ({optimization.sectionRecommendations?.length || 0})
+                  Section Advice ({optimization.sectionRecommendations?.length || 0})
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "skills_arch" ? "active" : ""}`}
                   onClick={() => setActiveTab("skills_arch")}
                 >
-                  🏗️ Skills Layout
+                  Skills Layout
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "jd_alignment" ? "active" : ""}`}
                   onClick={() => setActiveTab("jd_alignment")}
                 >
-                  🧭 JD Alignment ({optimization.jdAlignmentRecommendations?.length || 0})
+                  JD Alignment ({optimization.jdAlignmentRecommendations?.length || 0})
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "truthful_actions" ? "active" : ""}`}
                   onClick={() => setActiveTab("truthful_actions")}
                 >
-                  🛡️ Directives ({optimization.truthfulRecommendations.length})
+                  Directives ({optimization.truthfulRecommendations.length})
                 </button>
               </div>
 
@@ -912,8 +920,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                           {/* Current vs Recommended */}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div style={{ padding: "10px 12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)" }}>
-                              <span style={{ fontSize: "10.5px", color: "var(--text-secondary)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                                📌 Current
+                              <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                                Current
                               </span>
                               <div style={{ fontSize: "12.5px", color: "var(--text-secondary)" }}>
                                 {skillItem.currentResumeContext}
@@ -921,8 +929,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                             </div>
 
                             <div style={{ padding: "10px 12px", background: "rgba(37, 99, 235, 0.04)", borderRadius: "6px", border: "1px solid rgba(37, 99, 235, 0.2)" }}>
-                              <span style={{ fontSize: "10.5px", color: "var(--color-primary-blue)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                                💡 Recommended
+                              <span style={{ fontSize: "12px", color: "var(--color-primary-blue)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                                Recommended
                               </span>
                               <div style={{ fontSize: "12.5px", color: "var(--color-deep-navy)", fontWeight: 600 }}>
                                 {skillItem.recommendation}
@@ -932,7 +940,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
                           {/* Reason */}
                           <div style={{ padding: "8px 12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)", fontSize: "12px" }}>
-                            <strong style={{ color: "var(--text-primary)" }}>🧠 Reason: </strong>
+                            <strong style={{ color: "var(--text-primary)" }}>Rationale: </strong>
                             <span style={{ color: "var(--text-secondary)" }}>{skillItem.whyPoorlyRepresented}</span>
                           </div>
 
@@ -996,8 +1004,9 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                                   <div>
                                     <span style={{ color: "var(--text-secondary)" }}>{kw.evidenceSnippet}</span>
                                     {kw.evidenceRequiredNote && (
-                                      <div style={{ color: "var(--color-partial)", fontSize: "11.5px", marginTop: "3px" }}>
-                                        ⚠️ {kw.evidenceRequiredNote}
+                                      <div style={{ color: "var(--color-partial)", fontSize: "12px", marginTop: "4px", display: "flex", alignItems: "center", gap: "6px" }}>
+                                        <AlertTriangle size={13} strokeWidth={1.5} style={{ flexShrink: 0 }} />
+                                        <span>{kw.evidenceRequiredNote}</span>
                                       </div>
                                     )}
                                   </div>
@@ -1073,8 +1082,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                           {/* Current vs Recommended */}
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div style={{ padding: "10px 12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)" }}>
-                              <span style={{ fontSize: "10.5px", color: "var(--text-secondary)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                                📌 Current
+                              <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                                Current
                               </span>
                               <div style={{ fontSize: "12.5px", color: "var(--text-secondary)" }}>
                                 {proj.currentSummary}
@@ -1082,8 +1091,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                             </div>
 
                             <div style={{ padding: "10px 12px", background: "rgba(37, 99, 235, 0.04)", borderRadius: "6px", border: "1px solid rgba(37, 99, 235, 0.2)" }}>
-                              <span style={{ fontSize: "10.5px", color: "var(--color-primary-blue)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                                💡 Recommended
+                              <span style={{ fontSize: "12px", color: "var(--color-primary-blue)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                                Recommended
                               </span>
                               <div style={{ fontSize: "12.5px", color: "var(--color-deep-navy)", fontWeight: 600 }}>
                                 {proj.suggestedEnhancement}
@@ -1093,7 +1102,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
                           {/* Reason */}
                           <div style={{ padding: "8px 12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)", fontSize: "12px" }}>
-                            <strong style={{ color: "var(--text-primary)" }}>🧠 Reason: </strong>
+                            <strong style={{ color: "var(--text-primary)" }}>Rationale: </strong>
                             <span style={{ color: "var(--text-secondary)" }}>
                               Targeted competencies: {proj.targetedSkills.join(", ")}. Elevates project deliverables to senior engineering standards.
                             </span>
@@ -1130,8 +1139,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div style={{ padding: "10px 12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)" }}>
-                            <span style={{ fontSize: "10.5px", color: "var(--text-secondary)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                              📌 Current Order
+                            <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                              Current Order
                             </span>
                             <ol style={{ paddingLeft: "18px", margin: 0, fontSize: "12.5px", color: "var(--text-secondary)" }}>
                               {optimization.sectionOrdering.currentOrder.map((s, idx) => (
@@ -1141,8 +1150,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                           </div>
 
                           <div style={{ padding: "10px 12px", background: "rgba(37, 99, 235, 0.04)", borderRadius: "6px", border: "1px solid rgba(37, 99, 235, 0.2)" }}>
-                            <span style={{ fontSize: "10.5px", color: "var(--color-primary-blue)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                              💡 Recommended Order
+                            <span style={{ fontSize: "12px", color: "var(--color-primary-blue)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                              Recommended Order
                             </span>
                             <ol style={{ paddingLeft: "18px", margin: 0, fontSize: "12.5px", color: "var(--color-deep-navy)", fontWeight: 600 }}>
                               {optimization.sectionOrdering.recommendedOrder.map((s, idx) => (
@@ -1153,7 +1162,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                         </div>
 
                         <div style={{ padding: "8px 12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)", fontSize: "12px" }}>
-                          <strong style={{ color: "var(--text-primary)" }}>🧠 Reason: </strong>
+                          <strong style={{ color: "var(--text-primary)" }}>Rationale: </strong>
                           <span style={{ color: "var(--text-secondary)" }}>{optimization.sectionOrdering.reason}</span>
                         </div>
                       </div>
@@ -1219,8 +1228,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div style={{ padding: "8px 12px", background: "var(--bg-subtle)", borderRadius: "6px", border: "1px solid var(--border-subtle)" }}>
-                              <span style={{ fontSize: "10.5px", color: "var(--text-secondary)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "2px" }}>
-                                📌 Current
+                              <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 600, display: "block", marginBottom: "2px" }}>
+                                Current
                               </span>
                               <div style={{ fontSize: "12px", color: "var(--text-secondary)" }}>
                                 {sec.currentEvaluation}
@@ -1228,8 +1237,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                             </div>
 
                             <div style={{ padding: "8px 12px", background: "rgba(37, 99, 235, 0.04)", borderRadius: "6px", border: "1px solid rgba(37, 99, 235, 0.2)" }}>
-                              <span style={{ fontSize: "10.5px", color: "var(--color-primary-blue)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "2px" }}>
-                                💡 Recommended
+                              <span style={{ fontSize: "12px", color: "var(--color-primary-blue)", fontWeight: 600, display: "block", marginBottom: "2px" }}>
+                                Recommended
                               </span>
                               <div style={{ fontSize: "12px", color: "var(--color-deep-navy)", fontWeight: 600 }}>
                                 {sec.recommendedChange}
@@ -1273,8 +1282,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                             {cat.categoryName}
                           </h4>
                           <div>
-                            <span style={{ fontSize: "11px", color: "var(--color-match)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                              🟢 Verified Core Competencies:
+                            <span style={{ fontSize: "12px", color: "var(--color-match)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                              Verified Core Competencies
                             </span>
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
                               {cat.verifiedSkills.map((vs, sIdx) => (
@@ -1284,8 +1293,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                           </div>
                           {cat.developingSkills.length > 0 && (
                             <div>
-                              <span style={{ fontSize: "11px", color: "var(--color-partial)", textTransform: "uppercase", fontWeight: 700, display: "block", marginBottom: "4px" }}>
-                                🟡 Developing / Familiar Tools:
+                              <span style={{ fontSize: "12px", color: "var(--color-partial)", fontWeight: 600, display: "block", marginBottom: "4px" }}>
+                                Developing / Familiar Tools
                               </span>
                               <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
                                 {cat.developingSkills.map((ds, dIdx) => (
@@ -1303,9 +1312,12 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                       {optimization.skillsSectionRecommendation.formattingAdvice}
                     </div>
 
-                    <div style={{ fontSize: "12px", color: "var(--color-gap)", fontWeight: 500 }}>
-                      ⚠️ <strong>Anti-Fabrication Principle: </strong>
-                      {optimization.skillsSectionRecommendation.antiFabricationRule}
+                    <div style={{ fontSize: "12px", color: "var(--color-gap)", fontWeight: 500, display: "flex", alignItems: "flex-start", gap: "6px" }}>
+                      <AlertTriangle size={14} strokeWidth={1.5} style={{ flexShrink: 0, marginTop: "2px" }} />
+                      <div>
+                        <strong>Anti-Fabrication Principle: </strong>
+                        {optimization.skillsSectionRecommendation.antiFabricationRule}
+                      </div>
                     </div>
                   </div>
                 </Card>
@@ -1438,7 +1450,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
           >
             {/* Header */}
             <div style={{ borderBottom: "2px solid var(--border-subtle)", paddingBottom: "20px" }}>
-              <h1 style={{ fontSize: "28px", fontWeight: 800, color: "var(--color-deep-navy)", margin: 0 }}>
+              <h1 style={{ fontSize: "28px", fontWeight: 600, color: "var(--color-deep-navy)", margin: 0 }}>
                 {candidateName}
               </h1>
               <div style={{ fontSize: "14px", color: "var(--color-primary-blue)", fontWeight: 600, marginTop: "4px" }}>
@@ -1454,7 +1466,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
             {/* 1. Professional Summary */}
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                <h3 style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-deep-navy)", textTransform: "uppercase", letterSpacing: "0.04em", margin: 0 }}>
+                <h3 style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-deep-navy)", margin: 0 }}>
                   Professional Summary
                 </h3>
                 {acceptedIds.has("sec-summary") && (
@@ -1471,7 +1483,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
             {/* 2. Technical Skills */}
             <div>
-              <h3 style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-deep-navy)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "10px" }}>
+              <h3 style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-deep-navy)", marginBottom: "10px" }}>
                 Technical Skills
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px" }}>
@@ -1497,7 +1509,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
             {/* 3. Work Experience */}
             <div>
-              <h3 style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-deep-navy)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "14px" }}>
+              <h3 style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-deep-navy)", marginBottom: "14px" }}>
                 Work Experience
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
@@ -1541,8 +1553,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                                 <span style={{ color: "var(--color-deep-navy)", fontWeight: 500 }}>
                                   {matchedImprovement.improvedBullet}
                                 </span>{" "}
-                                <span style={{ fontSize: "10.5px", color: "var(--color-match)", fontWeight: 700, marginLeft: "4px" }}>
-                                  [✓ Optimized]
+                                <span style={{ fontSize: "12px", color: "var(--color-match)", fontWeight: 600, marginLeft: "4px" }}>
+                                  Optimized
                                 </span>
                               </span>
                             ) : (
@@ -1559,7 +1571,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
             {/* 4. Projects */}
             <div>
-              <h3 style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-deep-navy)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "12px" }}>
+              <h3 style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-deep-navy)", marginBottom: "12px" }}>
                 Technical Projects
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -1584,8 +1596,8 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
                           {proj.name}
                         </strong>
                         {isAccepted && (
-                          <span style={{ fontSize: "10.5px", color: "var(--color-match)", fontWeight: 700 }}>
-                            [✓ Architecture Enhanced]
+                          <span style={{ fontSize: "12px", color: "var(--color-match)", fontWeight: 600 }}>
+                            Architecture Enhanced
                           </span>
                         )}
                       </div>
@@ -1600,7 +1612,7 @@ export const ResumeOptimizerView: React.FC<ResumeOptimizerViewProps> = ({
 
             {/* 5. Education */}
             <div>
-              <h3 style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-deep-navy)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "8px" }}>
+              <h3 style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-deep-navy)", marginBottom: "8px" }}>
                 Education & Credentials
               </h3>
               <div style={{ fontSize: "13px", color: "var(--text-secondary)" }}>
