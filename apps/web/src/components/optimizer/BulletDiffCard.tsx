@@ -182,14 +182,12 @@ export const BulletDiffCard: React.FC<BulletDiffCardProps> = ({
         >
           <span
             style={{
-              fontSize: "11px",
+              fontSize: "12px",
               color: "var(--text-secondary)",
-              textTransform: "uppercase",
-              fontWeight: 700,
-              letterSpacing: "0.03em",
+              fontWeight: 600,
             }}
           >
-            📌 Current Phrasing (Under-demonstrates Context)
+            Current Phrasing (Under-demonstrates Context)
           </span>
           <div style={{ fontSize: "13px", color: "var(--text-secondary)", lineHeight: "1.5" }}>
             {bullet.originalBullet}
@@ -210,14 +208,12 @@ export const BulletDiffCard: React.FC<BulletDiffCardProps> = ({
         >
           <span
             style={{
-              fontSize: "11px",
+              fontSize: "12px",
               color: "var(--color-primary-blue)",
-              textTransform: "uppercase",
-              fontWeight: 700,
-              letterSpacing: "0.03em",
+              fontWeight: 600,
             }}
           >
-            💡 Recommended • Enhanced Phrasing (Evidence-Grounded)
+            Recommended · Enhanced Phrasing (Evidence-Grounded)
           </span>
           <div
             style={{
@@ -245,15 +241,14 @@ export const BulletDiffCard: React.FC<BulletDiffCardProps> = ({
       >
         <span
           style={{
-            fontSize: "11px",
+            fontSize: "12px",
             color: "var(--text-secondary)",
-            textTransform: "uppercase",
-            fontWeight: 700,
+            fontWeight: 600,
             display: "block",
-            marginBottom: "3px",
+            marginBottom: "4px",
           }}
         >
-          🧠 Reason
+          Rationale
         </span>
         <span style={{ color: "var(--text-primary)" }}>{bullet.rationale}</span>
       </div>
