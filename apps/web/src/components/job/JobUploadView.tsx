@@ -298,8 +298,9 @@ export const JobUploadView: React.FC<JobUploadViewProps> = ({
                 )}
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4">
-                  <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
-                    ✓ Automated text extraction & skill alias normalization
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    <CheckCircle2 size={14} strokeWidth={1.5} style={{ color: "var(--color-match)" }} />
+                    <span>Automated text extraction & skill alias normalization</span>
                   </span>
                   <Button
                     variant="primary"
@@ -364,37 +365,37 @@ export const JobUploadView: React.FC<JobUploadViewProps> = ({
             <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 bg-[var(--bg-elevated)] rounded-lg border border-[var(--border-subtle)]">
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Experience Requirement
                   </span>
-                  <div style={{ fontSize: "13.5px", fontWeight: 700, color: "var(--text-primary)", marginTop: "2px" }}>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-primary)", marginTop: "2px" }}>
                     {currentJob.experience.description || `${currentJob.experience.level} (${currentJob.experience.minYears || 0}+ yrs)`}
                   </div>
                 </div>
 
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Required Skills
                   </span>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-gap)", marginTop: "2px" }}>
+                  <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-gap)", marginTop: "2px" }}>
                     {currentJob.requiredSkills.length} Mandatory
                   </div>
                 </div>
 
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Preferred Skills
                   </span>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-secondary)", marginTop: "2px" }}>
+                  <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-secondary)", marginTop: "2px" }}>
                     {currentJob.preferredSkills.length} Nice-to-Have
                   </div>
                 </div>
 
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Keywords Indexed
                   </span>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-accent)", marginTop: "2px" }}>
+                  <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-accent)", marginTop: "2px" }}>
                     {Object.values(currentJob.keywords).flat().length} Keywords
                   </div>
                 </div>
