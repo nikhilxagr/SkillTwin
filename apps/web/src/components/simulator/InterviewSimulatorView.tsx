@@ -144,7 +144,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
               Phase 9
             </span>
             <span className="text-xs font-mono text-slate-500">
@@ -428,10 +428,10 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
           <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
-                <span className="text-xs font-mono text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-mono text-slate-500">
                   Simulation Outcome
                 </span>
-                <h2 className="text-2xl font-bold text-slate-900 mt-1">Interview Evaluation Report</h2>
+                <h2 className="text-2xl font-semibold text-slate-900 mt-1">Interview Evaluation Report</h2>
                 <p className="text-xs text-slate-600 mt-0.5">
                   Target: {session.finalReport.jobTitle} at {session.finalReport.company}
                 </p>
@@ -440,7 +440,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <div className="text-xs text-slate-500">Overall Readiness</div>
-                  <div className="text-3xl font-extrabold text-blue-600">
+                  <div className="text-3xl font-semibold text-blue-600 tabular-nums">
                     {session.finalReport.overallScore}/100
                   </div>
                 </div>
@@ -667,7 +667,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
                       <div className="text-slate-500">
                         {item.company} • {item.completedQuestionsCount} of {item.totalQuestionsCount} questions
                       </div>
-                      <div className="text-slate-400 font-mono text-[11px] mt-0.5">
+                      <div className="text-slate-400 font-mono text-xs mt-0.5 tabular-nums">
                         {new Date(item.createdAt).toLocaleDateString()} at {new Date(item.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </div>
                     </div>
@@ -675,8 +675,8 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
                     <div className="flex items-center gap-3">
                       {item.overallScore !== null && (
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-400 block">Score</span>
-                          <span className="font-mono font-bold text-sm text-blue-600">
+                          <span className="text-xs text-slate-400 block">Score</span>
+                          <span className="font-mono font-semibold text-sm text-blue-600 tabular-nums">
                             {item.overallScore}%
                           </span>
                         </div>
