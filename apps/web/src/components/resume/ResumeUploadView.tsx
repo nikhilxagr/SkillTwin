@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { UploadCloud, FileText, CheckCircle2, AlertCircle, Layers, ArrowRight, Loader2 } from "lucide-react";
+import { UploadCloud, FileText, CheckCircle2, AlertCircle, Layers, ArrowRight, Loader2, Lock } from "lucide-react";
 import { Button } from "../common/Button.js";
 import { Card } from "../common/Card.js";
 import { Badge } from "../common/Badge.js";
@@ -179,8 +179,8 @@ export const ResumeUploadView: React.FC<ResumeUploadViewProps> = ({
       {loading && (
         <div className="bg-brand-light border border-blue-200 rounded-lg p-4 flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-brand-blue uppercase tracking-wider flex items-center gap-2">
-              <Loader2 className="animate-spin" size={14} /> Resume Intelligence Pipeline Active
+            <span className="text-xs font-semibold text-brand-blue flex items-center gap-2">
+              <Loader2 className="animate-spin" size={14} strokeWidth={1.5} /> Resume Intelligence Pipeline Active
             </span>
             <span className="text-xs font-mono text-content-secondary">
               {selectedFileName ? `Ingesting ${selectedFileName}` : "Analyzing Content"}
@@ -270,8 +270,14 @@ export const ResumeUploadView: React.FC<ResumeUploadViewProps> = ({
                   color: "var(--text-muted)",
                 }}
               >
-                <span>✓ Client-side sanitized text pipeline</span>
-                <span>🔒 Never stored or shared publicly</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <CheckCircle2 size={14} strokeWidth={1.5} style={{ color: "var(--color-match)" }} />
+                  <span>Client-side sanitized text pipeline</span>
+                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <Lock size={14} strokeWidth={1.5} />
+                  <span>Never stored or shared publicly</span>
+                </span>
               </div>
             </div>
           ) : (
@@ -347,43 +353,48 @@ export const ResumeUploadView: React.FC<ResumeUploadViewProps> = ({
             <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 bg-slate-50 rounded-lg border border-border-subtle">
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Candidate
                   </span>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-primary)", marginTop: "2px" }}>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-primary)", marginTop: "2px" }}>
                     {currentResume.profile.name || "Unknown"}
                   </div>
                 </div>
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Claimed Skills
                   </span>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-accent)", marginTop: "2px" }}>
+                  <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-accent)", marginTop: "2px" }}>
                     {currentResume.skillsClaimed.length} Skills
                   </div>
                 </div>
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Projects Detected
                   </span>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-primary)", marginTop: "2px" }}>
+                  <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-primary)", marginTop: "2px" }}>
                     {currentResume.projects.length} Projects
                   </div>
                 </div>
                 <div>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)", fontWeight: 500 }}>
                     Experience Roles
                   </span>
-                  <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-primary)", marginTop: "2px" }}>
+                  <div className="tabular-nums" style={{ fontSize: "14px", fontWeight: 600, color: "var(--text-primary)", marginTop: "2px" }}>
                     {currentResume.experience.length} Roles
                   </div>
                 </div>
               </div>
 
-              <div style={{ fontSize: "12.5px", color: "var(--text-secondary)", lineHeight: "1.5" }}>
-                ✓ Clean text extraction complete ({currentResume.rawText.length} characters parsed).
-                <br />
-                ✓ Claimed skills indexed for canonical taxonomy normalization.
+              <div style={{ fontSize: "12.5px", color: "var(--text-secondary)", lineHeight: "1.6", display: "flex", flexDirection: "column", gap: "4px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <CheckCircle2 size={14} strokeWidth={1.5} style={{ color: "var(--color-match)", flexShrink: 0 }} />
+                  <span className="tabular-nums">Clean text extraction complete ({currentResume.rawText.length} characters parsed).</span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <CheckCircle2 size={14} strokeWidth={1.5} style={{ color: "var(--color-match)", flexShrink: 0 }} />
+                  <span>Claimed skills indexed for canonical taxonomy normalization.</span>
+                </div>
               </div>
 
               <div style={{ display: "flex", gap: "10px", marginTop: "8px" }}>
