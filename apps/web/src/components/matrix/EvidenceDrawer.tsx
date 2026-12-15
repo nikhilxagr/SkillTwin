@@ -89,10 +89,10 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ skill, onClose }
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-          <span style={{ fontSize: "11px", color: "var(--text-secondary)", textTransform: "uppercase", fontWeight: 700, letterSpacing: "0.04em" }}>
+          <span style={{ fontSize: "12px", color: "var(--text-secondary)", fontWeight: 500 }}>
             Confidence Assessment
           </span>
-          <span className="font-mono" style={{ fontSize: "16px", fontWeight: 700, color: "var(--color-primary-blue)" }}>
+          <span className="font-mono tabular-nums" style={{ fontSize: "16px", fontWeight: 600, color: "var(--color-primary-blue)" }}>
             {skill.confidence}%
           </span>
         </div>
@@ -104,8 +104,8 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ skill, onClose }
 
       {/* Rationale Explanation */}
       <div style={{ marginBottom: "20px" }}>
-        <h4 style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "6px" }}>
-          Assessment Rationale • Why SkillTwin believes you have this skill
+        <h4 style={{ fontSize: "12px", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "6px" }}>
+          Assessment Rationale · Why SkillTwin believes you have this skill
         </h4>
         <p style={{ fontSize: "13px", color: "var(--text-primary)", lineHeight: "1.55" }}>
           {skill.explanation}
@@ -114,7 +114,7 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ skill, onClose }
 
       {/* Corroborating Evidence Chain */}
       <div style={{ marginBottom: "20px" }}>
-        <h4 style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "8px" }}>
+        <h4 style={{ fontSize: "12px", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "8px" }}>
           Corroborating Evidence ({skill.evidence.length})
         </h4>
 
@@ -135,11 +135,11 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ skill, onClose }
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "3px" }}>
-                  <span style={{ fontSize: "11.5px", fontWeight: 600, color: "var(--color-primary-blue)", display: "flex", alignItems: "center", gap: "4px" }}>
-                    <CheckCircle2 size={12} /> {ev.sourceType.replace("_", " ").toUpperCase()}
+                  <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--color-primary-blue)", display: "flex", alignItems: "center", gap: "4px", textTransform: "capitalize" }}>
+                    <CheckCircle2 size={12} strokeWidth={1.5} /> {ev.sourceType.replace("_", " ")}
                   </span>
                   {ev.sourceTitle && (
-                    <span className="font-mono" style={{ fontSize: "11px", color: "var(--text-secondary)" }}>
+                    <span className="font-mono" style={{ fontSize: "12px", color: "var(--text-secondary)" }}>
                       {ev.sourceTitle}
                     </span>
                   )}
@@ -147,7 +147,7 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ skill, onClose }
                 <p style={{ fontSize: "12.5px", color: "var(--text-primary)", lineHeight: "1.45" }}>
                   "{ev.context}"
                 </p>
-                <div style={{ fontSize: "10.5px", color: "var(--text-secondary)", marginTop: "3px", textAlign: "right" }}>
+                <div className="tabular-nums" style={{ fontSize: "12px", color: "var(--text-secondary)", marginTop: "4px", textAlign: "right" }}>
                   Evidence weight: +{ev.weight} pts
                 </div>
               </div>
@@ -158,7 +158,7 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ skill, onClose }
 
       {/* Missing Evidence Checklist */}
       <div style={{ marginBottom: "20px" }}>
-        <h4 style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "8px" }}>
+        <h4 style={{ fontSize: "12px", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "8px" }}>
           Missing Evidence Checklist
         </h4>
         <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -193,8 +193,8 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({ skill, onClose }
       {/* Related Ecosystem Skills */}
       {skill.relatedSkills.length > 0 && (
         <div style={{ marginTop: "auto", paddingTop: "14px", borderTop: "1px solid var(--border-subtle)" }}>
-          <h4 style={{ fontSize: "11px", fontWeight: 700, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: "6px" }}>
-            Related Skills • Ecosystem Neighbors
+          <h4 style={{ fontSize: "12px", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "6px" }}>
+            Related Skills · Ecosystem Neighbors
           </h4>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
             {skill.relatedSkills.map((rel) => (
