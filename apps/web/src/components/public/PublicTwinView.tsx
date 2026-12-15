@@ -1,4 +1,18 @@
 import React, { useState, useEffect } from "react";
+import {
+  Check,
+  X,
+  Link2,
+  Pencil,
+  ShieldCheck,
+  Mail,
+  GitBranch,
+  Globe,
+  BarChart2,
+  Target,
+  Zap,
+  ExternalLink,
+} from "lucide-react";
 import type { PublicTwinProfile, RecruiterMatchResponse } from "@skilltwin/contracts";
 import { getPublicTwinProfile, matchRecruiterJobDescription } from "../../api/client.js";
 
@@ -77,7 +91,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
   const handleCopyLink = () => {
     if (typeof window !== "undefined") {
       navigator.clipboard.writeText(window.location.href);
-      showToast("✓ Public Dossier link copied to clipboard!");
+      showToast("Public Dossier link copied to clipboard");
     }
   };
 
@@ -85,7 +99,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
     if (typeof window !== "undefined") {
       const shareUrl = encodeURIComponent(window.location.href);
       const title = encodeURIComponent(
-        `Check out ${profile?.name || "Developer"}'s Verified Digital Twin Dossier on SkillTwin!`
+        `${profile?.name || "Developer"}'s Verified Digital Twin Dossier on SkillTwin`
       );
       window.open(
         `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}&title=${title}`,
@@ -152,7 +166,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             fontSize: "24px",
           }}
         >
-          ✕
+          <X size={24} strokeWidth={1.5} />
         </div>
         <h2 style={{ color: "#e9edf5", margin: "16px 0 6px" }}>Dossier Not Available</h2>
         <p style={{ color: "#93a0b4", maxWidth: "460px", lineHeight: "1.6" }}>
@@ -251,7 +265,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 background: "transparent",
                 color: "#e9edf5",
                 fontSize: "21px",
-                fontWeight: 800,
+                fontWeight: 600,
                 cursor: "pointer",
                 letterSpacing: "-0.04em",
                 padding: 0,
@@ -263,13 +277,11 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
               style={{
                 padding: "4px 10px",
                 borderRadius: "6px",
-                fontSize: "11.5px",
+                fontSize: "12px",
                 background: "#15241f",
                 color: "#82d7ad",
                 border: "1px solid #264a3d",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
+                fontWeight: 600,
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
@@ -300,7 +312,8 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 gap: "7px",
               }}
             >
-              🔗 Copy URL
+              <Link2 size={14} strokeWidth={1.5} />
+              <span>Copy URL</span>
             </button>
 
             <button
@@ -322,17 +335,19 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
               <button
                 onClick={() => onNavigate("profile")}
                 className="primary-button small"
-                style={{ fontSize: "13.5px", padding: "9px 16px", fontWeight: 700 }}
+                style={{ fontSize: "13.5px", padding: "9px 16px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "7px" }}
               >
-                ✏️ Edit Settings
+                <Pencil size={14} strokeWidth={1.5} />
+                <span>Edit Settings</span>
               </button>
             ) : (
               <button
                 onClick={() => onNavigate("signup")}
                 className="primary-button small"
-                style={{ fontSize: "13.5px", padding: "9px 16px", fontWeight: 700 }}
+                style={{ fontSize: "13.5px", padding: "9px 16px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "7px" }}
               >
-                ⚡ Claim Your Twin
+                <Zap size={14} strokeWidth={1.5} />
+                <span>Claim Your Twin</span>
               </button>
             )}
           </div>
@@ -391,10 +406,10 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                     placeItems: "center",
                     color: "#8fe0b9",
                     fontSize: "13px",
-                    fontWeight: 900,
+                    fontWeight: 600,
                   }}
                 >
-                  ✓
+                  <Check size={14} strokeWidth={2} />
                 </div>
               </div>
 
@@ -405,7 +420,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                       margin: 0,
                       fontSize: "34px",
                       letterSpacing: "-0.04em",
-                      fontWeight: 800,
+                      fontWeight: 600,
                       color: "#fff",
                     }}
                   >
@@ -479,9 +494,10 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                     `Interview Opportunity via SkillTwin: ${profile.targetRole}`
                   )}`}
                   className="primary-button small"
-                  style={{ textAlign: "center", textDecoration: "none", fontSize: "14px", padding: "10px 18px", fontWeight: 700 }}
+                  style={{ textAlign: "center", textDecoration: "none", fontSize: "14px", padding: "10px 18px", fontWeight: 600, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
                 >
-                  ✉️ Contact Candidate
+                  <Mail size={15} strokeWidth={1.5} />
+                  <span>Contact Candidate</span>
                 </a>
               )}
 
@@ -498,10 +514,14 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                       fontWeight: 600,
                       textDecoration: "none",
                       flex: 1,
-                      textAlign: "center",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "6px",
                     }}
                   >
-                    🐙 GitHub
+                    <GitBranch size={14} strokeWidth={1.5} />
+                    <span>GitHub</span>
                   </a>
                 )}
                 {profile.socials.linkedin && (
@@ -516,10 +536,14 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                       fontWeight: 600,
                       textDecoration: "none",
                       flex: 1,
-                      textAlign: "center",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "6px",
                     }}
                   >
-                    in LinkedIn
+                    <ExternalLink size={14} strokeWidth={1.5} />
+                    <span>LinkedIn</span>
                   </a>
                 )}
                 {profile.socials.portfolio && (
@@ -534,10 +558,14 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                       fontWeight: 600,
                       textDecoration: "none",
                       flex: 1,
-                      textAlign: "center",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "6px",
                     }}
                   >
-                    🌐 Portfolio
+                    <Globe size={14} strokeWidth={1.5} />
+                    <span>Portfolio</span>
                   </a>
                 )}
               </div>
@@ -566,12 +594,12 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 gap: "14px",
               }}
             >
-              <div style={{ fontSize: "26px" }}>🛡️</div>
+              <ShieldCheck size={22} strokeWidth={1.5} style={{ color: "#8fe0b9", flexShrink: 0 }} />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
                   Candidate Identity
                 </div>
-                <div style={{ fontSize: "15px", color: "#8fe0b9", fontWeight: 700, marginTop: "2px" }}>
+                <div style={{ fontSize: "15px", color: "#8fe0b9", fontWeight: 600, marginTop: "2px" }}>
                   Email & Domain Verified
                 </div>
               </div>
@@ -588,12 +616,12 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 gap: "14px",
               }}
             >
-              <div style={{ fontSize: "26px" }}>🐙</div>
+              <GitBranch size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
                   Codebase Signals
                 </div>
-                <div style={{ fontSize: "15px", color: "#d9e0ed", fontWeight: 700, marginTop: "2px" }}>
+                <div className="tabular-nums" style={{ fontSize: "15px", color: "#d9e0ed", fontWeight: 600, marginTop: "2px" }}>
                   {profile.verifiedBadges.totalRepositoriesAnalyzed} Repositories Verified
                 </div>
               </div>
@@ -610,12 +638,12 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 gap: "14px",
               }}
             >
-              <div style={{ fontSize: "26px" }}>📊</div>
+              <BarChart2 size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
                   Code Volume Analyzed
                 </div>
-                <div style={{ fontSize: "15px", color: "#d9e0ed", fontWeight: 700, marginTop: "2px" }}>
+                <div className="tabular-nums" style={{ fontSize: "15px", color: "#d9e0ed", fontWeight: 600, marginTop: "2px" }}>
                   {(profile.verifiedBadges.totalLinesOfCode || 28000).toLocaleString()} LOC
                 </div>
               </div>
@@ -632,12 +660,12 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 gap: "14px",
               }}
             >
-              <div style={{ fontSize: "26px" }}>⚡</div>
+              <Zap size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
                   Production Readiness
                 </div>
-                <div style={{ fontSize: "15px", color: "#9db5ff", fontWeight: 700, marginTop: "2px" }}>
+                <div className="tabular-nums" style={{ fontSize: "15px", color: "#9db5ff", fontWeight: 600, marginTop: "2px" }}>
                   {profile.stats.readinessScore || 88}% Readiness Score
                 </div>
               </div>
@@ -645,7 +673,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
           </div>
         </div>
 
-        {/* ⚡ INTERACTIVE RECRUITER JD MATCHER SECTION */}
+        {/* INTERACTIVE RECRUITER JD MATCHER SECTION */}
         <section
           style={{
             background: "linear-gradient(135deg, #131c2d 0%, #0d131f 100%)",
@@ -660,10 +688,8 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             <div
               style={{
                 color: "#9db5ff",
-                fontSize: "12.5px",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
+                fontSize: "12px",
+                fontWeight: 600,
                 marginBottom: "8px",
               }}
             >
@@ -673,12 +699,16 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
               style={{
                 margin: "0 0 8px",
                 fontSize: "27px",
-                fontWeight: 800,
+                fontWeight: 600,
                 letterSpacing: "-0.03em",
                 color: "#fff",
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
               }}
             >
-              🎯 Test Candidate Fit Against Your Job Description
+              <Target size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
+              <span>Test Candidate Fit Against Your Job Description</span>
             </h2>
             <p style={{ margin: 0, color: "#a3b3cc", fontSize: "15.5px", lineHeight: "1.6" }}>
               Paste your company's job description or choose a preset. SkillTwin will cross-reference your
@@ -787,20 +817,21 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 }}
               >
                 <div>
-                  <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#8a9ab2", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                  <div style={{ fontSize: "12px", fontWeight: 500, color: "#8a9ab2" }}>
                     Verified Match Score
                   </div>
                   <div
+                    className="tabular-nums"
                     style={{
                       fontSize: "38px",
-                      fontWeight: 800,
+                      fontWeight: 600,
                       color: matchResult.matchPercentage >= 75 ? "#8fe0b9" : "#f0ce83",
                       letterSpacing: "-0.04em",
                       marginTop: "2px",
                     }}
                   >
                     {matchResult.matchPercentage}%{" "}
-                    <span style={{ fontSize: "18px", fontWeight: 700, color: "#9db5ff" }}>
+                    <span style={{ fontSize: "18px", fontWeight: 600, color: "#9db5ff" }}>
                       ({matchResult.matchLevel} Fit)
                     </span>
                   </div>
@@ -830,7 +861,8 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                         gap: "10px",
                       }}
                     >
-                      <span style={{ color: "#8fe0b9", fontWeight: 800 }}>✓</span> {str}
+                      <Check size={14} strokeWidth={2} style={{ color: "#8fe0b9", flexShrink: 0 }} />
+                      <span>{str}</span>
                     </div>
                   ))}
                 </div>
@@ -857,9 +889,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                     style={{
                       color: "#8fe0b9",
                       fontSize: "13.5px",
-                      fontWeight: 700,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.04em",
+                      fontWeight: 600,
                       marginBottom: "14px",
                     }}
                   >
@@ -921,9 +951,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                     style={{
                       color: "#8a9ab2",
                       fontSize: "13.5px",
-                      fontWeight: 700,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.04em",
+                      fontWeight: 600,
                       marginBottom: "14px",
                     }}
                   >
@@ -931,7 +959,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                   </div>
                   {matchResult.missingSkills.length === 0 ? (
                     <div style={{ color: "#8fe0b9", fontSize: "14px" }}>
-                      No missing requirements detected! Complete match with this job description.
+                      No missing requirements detected. Complete match with this job description.
                     </div>
                   ) : (
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -971,7 +999,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             }}
           >
             <div>
-              <h2 style={{ margin: "0 0 6px", fontSize: "25px", fontWeight: 800, letterSpacing: "-0.03em", color: "#fff" }}>
+              <h2 style={{ margin: "0 0 6px", fontSize: "25px", fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>
                 Verified Skill Competencies
               </h2>
               <p style={{ margin: 0, color: "#8ca0b8", fontSize: "15px" }}>
@@ -1033,11 +1061,11 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                   </h3>
                   <span
                     style={{
-                      fontSize: "11.5px",
-                      textTransform: "uppercase",
-                      padding: "4px 9px",
+                      fontSize: "12px",
+                      textTransform: "capitalize",
+                      padding: "4px 10px",
                       borderRadius: "6px",
-                      fontWeight: 700,
+                      fontWeight: 600,
                       background:
                         skill.level === "advanced" || skill.level === "expert"
                           ? "#162b47"
@@ -1064,7 +1092,8 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                       marginBottom: "8px",
                     }}
                   >
-                    <span>✓</span> Verified in GitHub Code
+                    <Check size={13} strokeWidth={2} />
+                    <span>Verified in GitHub Code</span>
                   </div>
                 )}
 
@@ -1088,7 +1117,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
         {/* FEATURED PROJECTS & REPOSITORIES SECTION */}
         <section style={{ marginBottom: "44px" }}>
           <div style={{ marginBottom: "20px" }}>
-            <h2 style={{ margin: "0 0 6px", fontSize: "25px", fontWeight: 800, letterSpacing: "-0.03em", color: "#fff" }}>
+            <h2 style={{ margin: "0 0 6px", fontSize: "25px", fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>
               Featured Repositories & Star Projects
             </h2>
             <p style={{ margin: 0, color: "#8ca0b8", fontSize: "15px" }}>
@@ -1190,7 +1219,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                             gap: "8px",
                           }}
                         >
-                          <span style={{ fontWeight: 800 }}>•</span> {arch}
+                          <span style={{ fontWeight: 600 }}>•</span> {arch}
                         </div>
                       ))}
                     </div>
@@ -1233,9 +1262,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             style={{
               color: "#9db5ff",
               fontSize: "13px",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.1em",
+              fontWeight: 600,
               marginBottom: "10px",
             }}
           >
@@ -1245,7 +1272,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             style={{
               margin: "0 0 14px",
               fontSize: "30px",
-              fontWeight: 800,
+              fontWeight: 600,
               letterSpacing: "-0.04em",
               color: "#fff",
             }}
@@ -1269,9 +1296,10 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             <button
               onClick={() => onNavigate("signup")}
               className="primary-button"
-              style={{ padding: "13px 26px", fontSize: "15px", fontWeight: 700 }}
+              style={{ padding: "13px 26px", fontSize: "15px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "8px" }}
             >
-              ⚡ Create Your Free Verified Twin
+              <Zap size={16} strokeWidth={1.5} />
+              <span>Create Your Free Verified Twin</span>
             </button>
             <button
               onClick={handleCopyLink}
