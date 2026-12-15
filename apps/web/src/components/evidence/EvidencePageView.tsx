@@ -127,7 +127,7 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
         <form onSubmit={handleSubmitConnect} className="mt-6 pt-5 border-t border-border-subtle">
           <div className="flex flex-col md:flex-row md:items-end gap-3">
             <div className="flex-1">
-              <label className="block text-xs font-semibold text-content-secondary uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-medium text-content-secondary mb-1.5">
                 GitHub Username or Organization
               </label>
               <div className="relative">
@@ -145,7 +145,7 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
 
             {showTokenInput && (
               <div className="flex-1">
-                <label className="block text-xs font-semibold text-content-secondary uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-content-secondary mb-1.5">
                   Personal Access Token (Optional)
                 </label>
                 <div className="relative">
@@ -256,10 +256,10 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-white border border-border-subtle rounded-xl p-4 shadow-sm">
             <div className="flex items-center justify-between text-content-tertiary mb-1">
-              <span className="text-xs font-semibold uppercase tracking-wider">Repositories</span>
-              <FolderGit2 size={16} className="text-brand-blue" />
+              <span className="text-xs font-medium">Repositories</span>
+              <FolderGit2 size={16} strokeWidth={1.5} className="text-brand-blue" />
             </div>
-            <div className="text-2xl font-bold text-content-primary" data-testid="stat-repos-count">
+            <div className="text-2xl font-semibold text-content-primary tabular-nums" data-testid="stat-repos-count">
               {report.totalRepositories}
             </div>
             <div className="text-xs text-content-secondary mt-1">Analyzed via REST API</div>
@@ -267,10 +267,10 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
 
           <div className="bg-white border border-border-subtle rounded-xl p-4 shadow-sm">
             <div className="flex items-center justify-between text-content-tertiary mb-1">
-              <span className="text-xs font-semibold uppercase tracking-wider">Verified Match</span>
-              <CheckCircle2 size={16} className="text-emerald-600" />
+              <span className="text-xs font-medium">Verified Match</span>
+              <CheckCircle2 size={16} strokeWidth={1.5} className="text-emerald-600" />
             </div>
-            <div className="text-2xl font-bold text-emerald-700" data-testid="stat-verified-count">
+            <div className="text-2xl font-semibold text-emerald-700 tabular-nums" data-testid="stat-verified-count">
               {report.summary.verifiedCount}
             </div>
             <div className="text-xs text-content-secondary mt-1">Confirmed in code & configs</div>
@@ -278,10 +278,10 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
 
           <div className="bg-white border border-border-subtle rounded-xl p-4 shadow-sm">
             <div className="flex items-center justify-between text-content-tertiary mb-1">
-              <span className="text-xs font-semibold uppercase tracking-wider">Discrepancies</span>
-              <AlertTriangle size={16} className="text-amber-600" />
+              <span className="text-xs font-medium">Discrepancies</span>
+              <AlertTriangle size={16} strokeWidth={1.5} className="text-amber-600" />
             </div>
-            <div className="text-2xl font-bold text-amber-700" data-testid="stat-discrepancy-count">
+            <div className="text-2xl font-semibold text-amber-700 tabular-nums" data-testid="stat-discrepancy-count">
               {report.summary.discrepancyCount}
             </div>
             <div className="text-xs text-content-secondary mt-1">Skills missing repo evidence</div>
@@ -289,10 +289,10 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
 
           <div className="bg-white border border-border-subtle rounded-xl p-4 shadow-sm">
             <div className="flex items-center justify-between text-content-tertiary mb-1">
-              <span className="text-xs font-semibold uppercase tracking-wider">GitHub Discoveries</span>
-              <Code2 size={16} className="text-indigo-600" />
+              <span className="text-xs font-medium">GitHub Discoveries</span>
+              <Code2 size={16} strokeWidth={1.5} className="text-brand-blue" />
             </div>
-            <div className="text-2xl font-bold text-indigo-700" data-testid="stat-github-only-count">
+            <div className="text-2xl font-semibold text-brand-blue tabular-nums" data-testid="stat-github-only-count">
               {report.summary.githubOnlyCount}
             </div>
             <div className="text-xs text-content-secondary mt-1">Found in repos, not on resume</div>
@@ -341,7 +341,7 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
                   <ExternalLink size={12} className="opacity-60" />
                 </a>
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded font-semibold uppercase ${
+                  className={`text-xs px-2 py-0.5 rounded font-medium ${
                     repo.activityLevel === "Active"
                       ? "bg-emerald-100 text-emerald-800"
                       : "bg-slate-100 text-slate-700"
@@ -537,7 +537,7 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
         <div className="overflow-x-auto border border-border-subtle rounded-lg" data-testid="verification-matrix-table">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-border-subtle text-content-secondary uppercase tracking-wider font-semibold">
+              <tr className="bg-slate-50 border-b border-border-subtle text-content-secondary font-medium">
                 <th className="py-3 px-4">Skill / Technology</th>
                 <th className="py-3 px-4">Resume Evidence</th>
                 <th className="py-3 px-4">GitHub Evidence</th>
