@@ -19,7 +19,6 @@ import {
   Check,
   RotateCcw,
   Target,
-  Sparkles,
 } from "lucide-react";
 import { Card } from "../common/Card.js";
 import { Badge } from "../common/Badge.js";
@@ -139,8 +138,8 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
       <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex flex-col gap-1 max-w-3xl">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200 inline-flex items-center gap-1">
-              <Cpu size={12} /> Project Recommendation Engine
+            <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200 inline-flex items-center gap-1.5">
+              <Cpu size={13} strokeWidth={1.5} /> Project Recommendation Engine
             </span>
             <span className="text-xs text-slate-500">
               Grounded in Target Job & Gap Analysis
@@ -253,7 +252,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Skills Demonstrated */}
               <div className="flex flex-col gap-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-medium text-slate-500">
                   Skills Demonstrated
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -270,11 +269,11 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                             : "bg-slate-100 text-slate-700 border border-slate-200"
                         }`}
                       >
-                        {isTargetGap && <Check size={11} className="text-blue-700" />}
+                        {isTargetGap && <Check size={12} strokeWidth={1.5} className="text-blue-700" />}
                         {skill}
                         {isTargetGap && (
-                          <span className="text-[10px] text-blue-600 uppercase font-bold ml-0.5">
-                            Gap
+                          <span className="text-xs text-blue-600 font-semibold ml-0.5">
+                            · Gap
                           </span>
                         )}
                       </span>
@@ -285,7 +284,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Suggested Stack */}
               <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-medium text-slate-500">
                   Suggested Tech Stack
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -294,14 +293,14 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                       key={stackGroup.category}
                       className="bg-slate-50 border border-slate-200 rounded p-2.5 text-xs"
                     >
-                      <span className="font-semibold text-slate-800 block mb-1 text-[11px]">
+                      <span className="font-semibold text-slate-800 block mb-1 text-xs">
                         {stackGroup.category}
                       </span>
                       <div className="flex flex-wrap gap-1">
                         {stackGroup.technologies.map((t) => (
                           <span
                             key={t}
-                            className="bg-white border border-slate-200 text-slate-700 px-1.5 py-0.5 rounded text-[11px]"
+                            className="bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded text-xs"
                           >
                             {t}
                           </span>
@@ -314,7 +313,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Core Features */}
               <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-medium text-slate-500">
                   Production Features (Non-Tutorial)
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -424,7 +423,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Milestones Roadmap */}
               <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-medium text-slate-500">
                   Implementation Milestones
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -435,27 +434,27 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                     >
                       <div>
                         <div className="flex justify-between items-center mb-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">
+                          <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded tabular-nums">
                             Phase {m.milestoneNumber}
                           </span>
-                          <span className="text-[11px] text-slate-500 font-medium">
+                          <span className="text-xs text-slate-500 font-medium">
                             {m.duration}
                           </span>
                         </div>
-                        <h4 className="font-bold text-xs text-slate-900 mb-2 leading-snug">
+                        <h4 className="font-semibold text-xs text-slate-900 mb-2 leading-snug">
                           {m.title}
                         </h4>
-                        <div className="flex flex-col gap-1 text-[11px] text-slate-600 mb-2">
+                        <div className="flex flex-col gap-1 text-xs text-slate-600 mb-2">
                           {m.objectives.map((obj, oIdx) => (
-                            <div key={oIdx} className="flex items-start gap-1">
-                              <span className="text-blue-500 font-bold">•</span>
+                            <div key={oIdx} className="flex items-start gap-1.5">
+                              <span className="text-blue-500 font-semibold">•</span>
                               <span>{obj}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-200 text-[10px] text-slate-500">
+                      <div className="pt-2 border-t border-slate-200 text-xs text-slate-500">
                         <strong className="text-slate-700">Proof:</strong> {m.evidenceTarget}
                       </div>
                     </div>
@@ -465,7 +464,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Expected Evidence */}
               <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-medium text-slate-500">
                   Expected Verifiable Evidence
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -475,18 +474,18 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                       className="bg-white border border-slate-200 rounded p-3 flex flex-col justify-between shadow-2xs"
                     >
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                        <span className="text-xs font-medium text-slate-500 block mb-1">
                           {ev.category}
                         </span>
                         <div className="text-xs font-semibold text-slate-900 leading-snug mb-2">
                           {ev.artifact}
                         </div>
-                        <div className="text-[11px] text-slate-600 mb-2">
+                        <div className="text-xs text-slate-600 mb-2">
                           <strong className="text-slate-700">Verification:</strong> {ev.verificationMethod}
                         </div>
                       </div>
                       {ev.targetMetric && (
-                        <div className="bg-slate-50 p-1.5 rounded border border-slate-100 text-[10px] text-blue-700 font-medium">
+                        <div className="bg-slate-50 p-1.5 rounded border border-slate-100 text-xs text-blue-700 font-medium">
                           Metric: {ev.targetMetric}
                         </div>
                       )}
@@ -523,14 +522,14 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
             <div className="p-5 border-b border-slate-200 flex justify-between items-start bg-slate-50">
               <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded">
+                  <span className="text-xs font-medium text-blue-700 bg-blue-100 px-2 py-0.5 rounded">
                     Technical Project Blueprint
                   </span>
                   <span className="text-xs text-slate-500 font-mono">
                     ID: {activeBlueprintProject.id}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900">
                   {activeBlueprintProject.projectTitle}
                 </h3>
               </div>
@@ -541,7 +540,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                   icon={copiedAllSpecs ? <Check size={14} className="text-green-600" /> : <Copy size={14} />}
                   onClick={() => handleCopyAllSpecs(activeBlueprintProject)}
                 >
-                  {copiedAllSpecs ? "Copied!" : "Copy Full Blueprint"}
+                  {copiedAllSpecs ? "Copied" : "Copy Full Blueprint"}
                 </Button>
                 <button
                   type="button"
@@ -563,17 +562,17 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* System Topology */}
               <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-900">
                   System Topology & Service Flow
                 </span>
-                <div className="bg-slate-900 text-slate-100 p-3.5 rounded-lg font-mono text-[11px] leading-relaxed">
+                <div className="bg-slate-900 text-slate-100 p-3.5 rounded-lg font-mono text-xs leading-relaxed">
                   {activeBlueprintProject.systemTopology}
                 </div>
               </div>
 
               {/* API Endpoints */}
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-900">
                   REST API Route Specifications
                 </span>
                 <div className="border border-slate-200 rounded-lg overflow-hidden">
@@ -608,19 +607,19 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Database Schema Outline */}
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-900">
                   PostgreSQL Relational Schema Specifications
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {activeBlueprintProject.databaseSchemaDraft.map((table, tIdx) => (
                     <div key={tIdx} className="bg-slate-50 border border-slate-200 rounded p-3 flex flex-col gap-2">
                       <div className="flex justify-between items-center pb-1 border-b border-slate-200">
-                        <span className="font-mono font-bold text-slate-900">
+                        <span className="font-mono font-semibold text-slate-900">
                           Table: {table.tableName}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-600">{table.purpose}</p>
-                      <div className="bg-white p-2 rounded border border-slate-200 font-mono text-[10px] text-slate-700 flex flex-col gap-0.5">
+                      <p className="text-xs text-slate-600">{table.purpose}</p>
+                      <div className="bg-white p-2 rounded border border-slate-200 font-mono text-xs text-slate-700 flex flex-col gap-0.5">
                         {table.keyFields.map((f, fIdx) => (
                           <div key={fIdx}>{f}</div>
                         ))}
@@ -632,7 +631,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Code Templates */}
               <div className="flex flex-col gap-3">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-900">
                   Production Code Templates & Infrastructure Manifests
                 </span>
                 <div className="flex flex-col gap-4">
@@ -643,13 +642,13 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                     >
                       <div className="bg-slate-800 px-4 py-2 border-b border-slate-700 flex justify-between items-center text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-blue-400">{template.filename}</span>
-                          <span className="text-slate-400 text-[11px]">• {template.description}</span>
+                          <span className="font-mono font-semibold text-blue-400">{template.filename}</span>
+                          <span className="text-slate-400 text-xs">• {template.description}</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleCopySnippet(template.content, idx)}
-                          className="text-slate-300 hover:text-white flex items-center gap-1 text-[11px] bg-slate-700 px-2 py-0.5 rounded transition-colors"
+                          className="text-slate-300 hover:text-white flex items-center gap-1 text-xs bg-slate-700 px-2 py-0.5 rounded transition-colors"
                         >
                           {copiedSnippetIndex === idx ? (
                             <>
@@ -662,7 +661,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                           )}
                         </button>
                       </div>
-                      <pre className="p-4 font-mono text-[11px] leading-relaxed overflow-x-auto text-slate-200">
+                      <pre className="p-4 font-mono text-xs leading-relaxed overflow-x-auto text-slate-200">
                         <code>{template.content}</code>
                       </pre>
                     </div>
@@ -672,7 +671,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Verification Checklist */}
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-900">
                   Evidence Verification Checklist
                 </span>
                 <div className="border border-slate-200 rounded-lg overflow-hidden">
@@ -689,7 +688,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
                         <tr key={idx} className="hover:bg-slate-50/60">
                           <td className="p-2.5 font-medium text-slate-900">{item.task}</td>
                           <td className="p-2.5 text-slate-600">{item.proofArtifact}</td>
-                          <td className="p-2.5 font-mono text-[11px] text-blue-700 bg-blue-50/40">
+                          <td className="p-2.5 font-mono text-xs text-blue-700 bg-blue-50/40">
                             {item.verificationCommand}
                           </td>
                         </tr>
@@ -701,7 +700,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
 
               {/* Resume Bullet Points */}
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-900">
                   Recommended Resume Bullet Points (Post-Completion)
                 </span>
                 <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 flex flex-col gap-2">
