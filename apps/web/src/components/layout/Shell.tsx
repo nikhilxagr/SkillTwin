@@ -103,64 +103,64 @@ export const Shell: React.FC<ShellProps> = ({
       </div>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-border-subtle z-40 px-1.5 py-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex justify-around items-center shadow-lg">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-surface-canvas border-t border-border-subtle z-40 px-2 py-2 flex justify-around items-center shadow-popover">
         <button
           onClick={() => onNavigate("dashboard")}
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 text-xs font-semibold transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-xs font-medium transition-colors ${
             isNavActive("dashboard") ? "text-brand-blue" : "text-content-secondary"
           }`}
         >
-          <LayoutDashboard size={19} />
+          <LayoutDashboard size={18} strokeWidth={1.5} />
           <span>Dashboard</span>
         </button>
 
         <button
           onClick={() => onNavigate("resume_upload")}
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 text-xs font-semibold transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-xs font-medium transition-colors ${
             isNavActive("resume") ? "text-brand-blue" : "text-content-secondary"
           }`}
         >
-          <FileText size={19} />
+          <FileText size={18} strokeWidth={1.5} />
           <span>Resume</span>
         </button>
 
         <button
           onClick={() => onNavigate("skill_matrix")}
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 text-xs font-semibold transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-xs font-medium transition-colors ${
             isNavActive("skills") ? "text-brand-blue" : "text-content-secondary"
           }`}
         >
-          <BarChart2 size={19} />
+          <BarChart2 size={18} strokeWidth={1.5} />
           <span>Skills</span>
         </button>
 
         <button
           onClick={() => onNavigate("jd_analysis")}
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 text-xs font-semibold transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-xs font-medium transition-colors ${
             isNavActive("job_analysis") ? "text-brand-blue" : "text-content-secondary"
           }`}
         >
-          <Briefcase size={19} />
+          <Briefcase size={18} strokeWidth={1.5} />
           <span>Job</span>
         </button>
 
         <button
           onClick={() => onNavigate("gap_analysis")}
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 text-xs font-semibold transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-xs font-medium transition-colors ${
             isNavActive("gap_analysis") ? "text-brand-blue" : "text-content-secondary"
           }`}
         >
-          <GitCompare size={19} />
+          <GitCompare size={18} strokeWidth={1.5} />
           <span>Gaps</span>
         </button>
 
         <button
           onClick={() => onNavigate("resume_improvement")}
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 text-xs font-semibold transition-colors ${
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-xs font-medium transition-colors ${
             isNavActive("recommendations") ? "text-brand-blue" : "text-content-secondary"
           }`}
         >
-          <FileCheck2 size={19} />
+          <FileCheck2 size={18} strokeWidth={1.5} />
           <span>Advise</span>
         </button>
       </nav>
