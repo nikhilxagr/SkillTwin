@@ -1,19 +1,14 @@
 import React from "react";
 import {
   Terminal,
-  ShieldCheck,
   CheckCircle2,
   AlertTriangle,
   XCircle,
   ArrowRight,
-  Layers,
   GitCompare,
   Code2,
   FileSearch,
-  FileText,
-  Briefcase,
-  BarChart2,
-  FileCheck2,
+  GitBranch,
 } from "lucide-react";
 import { Button } from "../common/Button.js";
 import { Badge } from "../common/Badge.js";
@@ -22,284 +17,318 @@ interface LandingPageProps {
   onEnterApp: () => void;
 }
 
+const SAMPLE_VERIFICATION_ROWS = [
+  {
+    skill: "React & TypeScript",
+    status: "Verified",
+    variant: "match" as const,
+    confidence: "92%",
+    evidence: "2 production repos · component & hook architecture",
+    barWidth: "92%",
+    barColor: "bg-status-success",
+  },
+  {
+    skill: "PostgreSQL",
+    status: "Verified",
+    variant: "match" as const,
+    confidence: "86%",
+    evidence: "Indexed schemas & query optimization in API repo",
+    barWidth: "86%",
+    barColor: "bg-status-success",
+  },
+  {
+    skill: "Docker",
+    status: "Partial",
+    variant: "partial" as const,
+    confidence: "48%",
+    evidence: "Listed in skills; no Dockerfile or compose manifest",
+    barWidth: "48%",
+    barColor: "bg-status-warning",
+  },
+  {
+    skill: "Automated Testing",
+    status: "Critical Gap",
+    variant: "gap" as const,
+    confidence: "0%",
+    evidence: "Required by JD; no unit or integration suites found",
+    barWidth: "0%",
+    barColor: "bg-status-error",
+  },
+];
+
+const PIPELINE_STEPS = [
+  {
+    step: "01",
+    title: "Resume",
+    detail: "Parse roles, bullets, and claimed stack.",
+  },
+  {
+    step: "02",
+    title: "Skills",
+    detail: "Normalize aliases and map proof weight.",
+  },
+  {
+    step: "03",
+    title: "Job",
+    detail: "Separate mandatory vs. preferred criteria.",
+  },
+  {
+    step: "04",
+    title: "Gaps",
+    detail: "Classify 5-tier readiness deterministically.",
+  },
+  {
+    step: "05",
+    title: "Optimization",
+    detail: "Revise bullets strictly from real evidence.",
+  },
+];
+
 export const LandingPage: React.FC<LandingPageProps> = ({ onEnterApp }) => {
   return (
-    <div className="min-h-screen bg-surface-canvas text-content-primary w-full max-w-full overflow-x-hidden px-4 sm:px-6 pb-20">
-      {/* Top Navbar */}
-      <nav className="max-w-6xl mx-auto mb-10 md:mb-16 py-4 md:py-5 border-b border-border-subtle flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="w-7 h-7 rounded bg-brand-blue flex items-center justify-center text-white shrink-0">
-            <Terminal size={15} />
-          </div>
-          <span className="text-base sm:text-lg font-bold tracking-tight text-brand-navy shrink-0">
-            Skill<span className="text-brand-blue">Twin</span>
-          </span>
-          <span className="hidden lg:inline-flex">
-            <Badge variant="neutral">Developer Career Intelligence</Badge>
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onEnterApp}
-            className="px-2.5 sm:px-3 text-xs sm:text-sm"
-          >
-            Sign In
-          </Button>
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={onEnterApp}
-            className="px-3 sm:px-4 text-xs sm:text-sm"
-          >
-            Get Started
-          </Button>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="max-w-4xl mx-auto mb-12 md:mb-16 text-center px-1 sm:px-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-light border border-blue-200 text-xs font-semibold text-brand-blue mb-4 sm:mb-5">
-          <ShieldCheck size={13} className="shrink-0" />
-          <span>Evidence-First Career Intelligence</span>
-        </div>
-
-        <div className="text-xs font-medium text-content-secondary mb-2">
-          SkillTwin
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-brand-navy mb-4 leading-tight break-words">
-          Understand your skills. <br className="hidden sm:inline" />
-          <span className="text-brand-blue">Match them to the right opportunities.</span>
-        </h1>
-
-        <p className="text-sm sm:text-base md:text-lg text-content-secondary max-w-2xl mx-auto mb-8 leading-relaxed">
-          Quantify your actual skills with evidence. SkillTwin evaluates claimed versus demonstrated
-          technical abilities, benchmarks them against real job descriptions, and gives you transparent,
-          non-hallucinatory guidance.
-        </p>
-
-        <div className="flex justify-center gap-3 flex-wrap">
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={onEnterApp}
-            icon={<ArrowRight size={15} />}
-            className="w-full sm:w-auto px-6 py-3 text-sm font-semibold justify-center"
-          >
-            Get Started
-          </Button>
-        </div>
-      </section>
-
-      {/* Simple Product Workflow */}
-      <section className="max-w-6xl mx-auto mb-16 md:mb-20">
-        <div className="text-center mb-8">
-          <h2 className="text-xs font-medium text-content-secondary mb-1">
-            Product Workflow
-          </h2>
-          <p className="text-lg sm:text-xl font-bold text-brand-navy">
-            How SkillTwin Evaluates Career Readiness
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {/* Step 1: Resume */}
-          <div className="bg-surface-canvas border border-border-subtle rounded-lg p-5 flex flex-col justify-between shadow-subtle hover:border-brand-blue transition-colors">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-brand-blue bg-brand-light px-2 py-0.5 rounded">
-                  01
-                </span>
-                <FileText size={16} className="text-content-secondary" />
-              </div>
-              <h3 className="font-bold text-base text-brand-navy mb-1">Resume</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
-                Ingest technical resume and extract claimed projects, roles, and competencies.
-              </p>
+    <div className="min-h-screen bg-surface-subtle text-content-primary w-full max-w-full overflow-x-hidden">
+      {/* Quiet Top Navigation */}
+      <header className="border-b border-border-subtle bg-surface-canvas">
+        <nav className="max-w-6xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="w-7 h-7 rounded-sm bg-brand-blue flex items-center justify-center text-white shrink-0">
+              <Terminal size={15} strokeWidth={1.5} />
             </div>
-            <div className="mt-4 pt-3 border-t border-border-subtle text-xs text-content-muted flex items-center justify-between">
-              <span>Evidence parsing</span>
-              <ArrowRight size={12} className="hidden lg:inline text-border-strong" />
-            </div>
+            <span className="text-base font-semibold tracking-tight text-content-primary">
+              Skill<span className="text-brand-blue">Twin</span>
+            </span>
+            <span className="hidden md:inline-block h-4 w-px bg-border-subtle" aria-hidden="true" />
+            <span className="hidden md:inline text-xs text-content-muted">
+              Developer Career Intelligence
+            </span>
           </div>
 
-          {/* Step 2: Skills */}
-          <div className="bg-surface-canvas border border-border-subtle rounded-lg p-5 flex flex-col justify-between shadow-subtle hover:border-brand-blue transition-colors">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-brand-blue bg-brand-light px-2 py-0.5 rounded">
-                  02
-                </span>
-                <BarChart2 size={16} className="text-content-secondary" />
-              </div>
-              <h3 className="font-bold text-base text-brand-navy mb-1">Skills</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
-                Map aliases to canonical taxonomy and verify corroborating implementation proof.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border-subtle text-xs text-content-muted flex items-center justify-between">
-              <span>Skill Matrix</span>
-              <ArrowRight size={12} className="hidden lg:inline text-border-strong" />
-            </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onEnterApp}
+              className="border-transparent bg-transparent shadow-none hover:bg-surface-muted text-content-secondary hover:text-content-primary"
+            >
+              Sign In
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={onEnterApp}
+            >
+              Get Started
+            </Button>
           </div>
+        </nav>
+      </header>
 
-          {/* Step 3: Job */}
-          <div className="bg-surface-canvas border border-border-subtle rounded-lg p-5 flex flex-col justify-between shadow-subtle hover:border-brand-blue transition-colors">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-brand-blue bg-brand-light px-2 py-0.5 rounded">
-                  03
-                </span>
-                <Briefcase size={16} className="text-content-secondary" />
-              </div>
-              <h3 className="font-bold text-base text-brand-navy mb-1">Job</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
-                Extract required vs. preferred skills and technical responsibilities from target JD.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border-subtle text-xs text-content-muted flex items-center justify-between">
-              <span>Requirements</span>
-              <ArrowRight size={12} className="hidden lg:inline text-border-strong" />
-            </div>
-          </div>
+      {/* Asymmetric Split Hero */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 md:pt-16 pb-20">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-16 border-b border-border-subtle">
+          {/* Left: Calm Editorial Copy & Primary Action */}
+          <div className="lg:col-span-6 text-left">
+            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-medium tracking-[-0.03em] leading-[1.08] text-content-primary mb-5">
+              Understand your skills.{" "}
+              <span className="text-brand-blue">Match them to the right opportunities.</span>
+            </h1>
 
-          {/* Step 4: Gaps */}
-          <div className="bg-surface-canvas border border-border-subtle rounded-lg p-5 flex flex-col justify-between shadow-subtle hover:border-brand-blue transition-colors">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-brand-blue bg-brand-light px-2 py-0.5 rounded">
-                  04
-                </span>
-                <GitCompare size={16} className="text-content-secondary" />
-              </div>
-              <h3 className="font-bold text-base text-brand-navy mb-1">Gaps</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
-                Run deterministic 5-tier classification to pinpoint critical, partial, and optional gaps.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border-subtle text-xs text-content-muted flex items-center justify-between">
-              <span>5-Tier Analysis</span>
-              <ArrowRight size={12} className="hidden lg:inline text-border-strong" />
-            </div>
-          </div>
-
-          {/* Step 5: Recommendations */}
-          <div className="bg-surface-canvas border border-border-subtle rounded-lg p-5 flex flex-col justify-between shadow-subtle hover:border-brand-blue transition-colors sm:col-span-2 lg:col-span-1">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-bold text-brand-blue bg-brand-light px-2 py-0.5 rounded">
-                  05
-                </span>
-                <FileCheck2 size={16} className="text-brand-blue" />
-              </div>
-              <h3 className="font-bold text-base text-brand-navy mb-1">Recommendations</h3>
-              <p className="text-xs text-content-secondary leading-relaxed">
-                Generate truthful bullet enhancements without fabricated claims or fictional metrics.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border-subtle text-xs text-content-muted flex items-center justify-between">
-              <span>Truth-Checked</span>
-              <CheckCircle2 size={12} className="text-status-success" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Feature Showcase Grid */}
-      <section className="max-w-6xl mx-auto mb-16 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="twin-panel bg-surface-canvas border border-border-subtle p-5">
-          <div className="w-9 h-9 rounded bg-brand-light text-brand-blue flex items-center justify-center mb-3">
-            <Code2 size={18} />
-          </div>
-          <h3 className="text-base font-bold mb-1.5 text-brand-navy">
-            Claimed vs. Demonstrated Skills
-          </h3>
-          <p className="text-xs text-content-secondary leading-relaxed">
-            Anyone can write "Docker" or "Testing" in a skills list. SkillTwin inspects your actual
-            project bullets, architecture, and codebase evidence to establish honest proficiency.
-          </p>
-        </div>
-
-        <div className="twin-panel bg-surface-canvas border border-border-subtle p-5">
-          <div className="w-9 h-9 rounded bg-status-success/10 text-status-success flex items-center justify-center mb-3">
-            <GitCompare size={18} />
-          </div>
-          <h3 className="text-base font-bold mb-1.5 text-brand-navy">
-            Deterministic 5-Tier Gap Engine
-          </h3>
-          <p className="text-xs text-content-secondary leading-relaxed">
-            Categorizes requirements into <strong>Critical Gaps</strong>, <strong>Partial Gaps</strong>,{" "}
-            <strong>Weak Evidence</strong>, <strong>Matches</strong>, and <strong>Optional</strong>.
-            Transparent logic rather than opaque scoring.
-          </p>
-        </div>
-
-        <div className="twin-panel bg-surface-canvas border border-border-subtle p-5">
-          <div className="w-9 h-9 rounded bg-status-warning/10 text-status-warning flex items-center justify-center mb-3">
-            <FileSearch size={18} />
-          </div>
-          <h3 className="text-base font-bold mb-1.5 text-brand-navy">
-            Zero-Hallucination Optimization
-          </h3>
-          <p className="text-xs text-content-secondary leading-relaxed">
-            Never invents fake metrics or unpracticed technologies. Offers grounded bullet
-            enhancements and explicitly notes when evidence is required.
-          </p>
-        </div>
-      </section>
-
-      {/* Interactive Micro-Preview */}
-      <section className="max-w-6xl mx-auto bg-surface-canvas border border-border-subtle rounded-lg p-5 sm:p-6 shadow-card">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
-          <div>
-            <h4 className="text-base font-bold text-brand-navy">Evidence Assessment Framework</h4>
-            <p className="text-xs text-content-secondary">
-              Deterministic skill matching and critical gap identification
+            <p className="text-base sm:text-lg text-content-secondary max-w-xl mb-8 leading-relaxed">
+              Quantify your actual skills with evidence. SkillTwin evaluates claimed versus demonstrated
+              technical abilities, benchmarks them against real job descriptions, and gives you transparent,
+              non-hallucinatory guidance.
             </p>
-          </div>
-          <Button variant="secondary" size="sm" onClick={onEnterApp} className="w-full sm:w-auto justify-center">
-            Analyze Your Resume
-          </Button>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="p-3.5 bg-surface-subtle rounded border border-border-subtle">
-            <div className="flex justify-between items-center mb-1.5">
-              <span className="font-semibold text-xs text-content-primary">React.js</span>
-              <Badge variant="match">Match · Strong</Badge>
+            <div className="flex items-center gap-3 flex-wrap">
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={onEnterApp}
+                icon={<ArrowRight size={16} strokeWidth={1.5} />}
+                className="w-full sm:w-auto justify-center"
+              >
+                Get Started
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => {
+                  const el = document.getElementById("verification-model");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="w-full sm:w-auto justify-center"
+              >
+                Inspect Verification Model
+              </Button>
             </div>
-            <p className="text-xs text-content-secondary leading-relaxed flex items-start gap-2">
-              <CheckCircle2 size={14} strokeWidth={1.5} className="text-status-success shrink-0 mt-0.5" />
-              <span>Listed in resume • Used in 2 major production projects • Component architecture demonstrated.</span>
-            </p>
-          </div>
-
-          <div className="p-3.5 bg-surface-subtle rounded border border-border-subtle">
-            <div className="flex justify-between items-center mb-1.5">
-              <span className="font-semibold text-xs text-content-primary">Docker</span>
-              <Badge variant="gap">Critical Gap</Badge>
-            </div>
-            <p className="text-xs text-content-secondary leading-relaxed flex items-start gap-2">
-              <AlertTriangle size={14} strokeWidth={1.5} className="text-status-warning shrink-0 mt-0.5" />
-              <span>Listed in skills list; production container configuration or Dockerfiles not demonstrated.</span>
-            </p>
           </div>
 
-          <div className="p-3.5 bg-surface-subtle rounded border border-border-subtle">
-            <div className="flex justify-between items-center mb-1.5">
-              <span className="font-semibold text-xs text-content-primary">Automated Testing</span>
-              <Badge variant="gap">Not Demonstrated</Badge>
+          {/* Right: Live Evidence Verification Ledger Preview */}
+          <div className="lg:col-span-6">
+            <div className="bg-surface-canvas border border-border-subtle rounded-lg shadow-popover overflow-hidden">
+              {/* Dossier Window Header */}
+              <div className="px-4 py-3 border-b border-border-subtle bg-surface-subtle flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs text-content-secondary font-mono truncate">
+                  <GitBranch size={14} strokeWidth={1.5} className="text-content-muted shrink-0" />
+                  <span className="truncate">Target: Senior Full Stack Engineer</span>
+                </div>
+                <span className="text-xs font-mono font-medium text-brand-dark tabular-nums shrink-0">
+                  78% Verified Fit
+                </span>
+              </div>
+
+              {/* Claimed vs Demonstrated Rows */}
+              <div className="divide-y divide-border-subtle">
+                {SAMPLE_VERIFICATION_ROWS.map((row) => (
+                  <div key={row.skill} className="px-4 py-3 flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-sm font-medium text-content-primary truncate">
+                          {row.skill}
+                        </span>
+                        <Badge variant={row.variant}>{row.status}</Badge>
+                      </div>
+                      <span className="text-xs font-mono tabular-nums text-content-secondary shrink-0">
+                        {row.confidence}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-xs text-content-muted truncate">{row.evidence}</span>
+                      <div className="w-20 h-1 bg-surface-muted rounded-sm overflow-hidden shrink-0">
+                        <div className={`h-full ${row.barColor}`} style={{ width: row.barWidth }} />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Grounded Bullet Diff Preview */}
+              <div className="p-4 bg-surface-subtle border-t border-border-subtle space-y-2">
+                <div className="text-xs font-medium text-content-secondary">
+                  Truth-checked resume revision
+                </div>
+                <div className="diff-container">
+                  <div className="diff-original">
+                    - Built backend APIs and worked on PostgreSQL database performance.
+                  </div>
+                  <div className="diff-improved">
+                    + Engineered Express REST APIs with indexed PostgreSQL queries and Zod schema validation.
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-content-secondary leading-relaxed flex items-start gap-2">
-              <XCircle size={14} strokeWidth={1.5} className="text-status-error shrink-0 mt-0.5" />
-              <span>Required for Senior role; unit or integration test suites not demonstrated in candidate evidence.</span>
-            </p>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* Quiet 5-Step Pipeline Strip */}
+        <section className="py-12 border-b border-border-subtle">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+            <h2 className="text-lg font-semibold text-content-primary">
+              How SkillTwin evaluates career readiness
+            </h2>
+            <span className="text-xs text-content-muted">
+              Deterministic pipeline · Zero invented metrics
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-border-subtle rounded-lg bg-surface-canvas divide-y sm:divide-y-0 sm:divide-x divide-border-subtle">
+            {PIPELINE_STEPS.map((item) => (
+              <div key={item.step} className="p-4 flex flex-col gap-1.5">
+                <span className="font-mono text-xs text-brand-blue tabular-nums">{item.step}</span>
+                <h3 className="text-sm font-semibold text-content-primary">{item.title}</h3>
+                <p className="text-xs text-content-secondary leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Asymmetric Principles & Assessment Breakdown */}
+        <section id="verification-model" className="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-surface-canvas border border-border-subtle rounded-lg p-5 space-y-2">
+              <div className="flex items-center gap-2 text-content-primary">
+                <Code2 size={16} strokeWidth={1.5} className="text-content-secondary" />
+                <h3 className="text-sm font-semibold">Claimed vs. Demonstrated Skills</h3>
+              </div>
+              <p className="text-xs text-content-secondary leading-relaxed">
+                Anyone can list Docker or Testing in a skills section. SkillTwin inspects project bullets,
+                architecture, and GitHub codebase evidence to assign honest proficiency levels.
+              </p>
+            </div>
+
+            <div className="bg-surface-canvas border border-border-subtle rounded-lg p-5 space-y-2">
+              <div className="flex items-center gap-2 text-content-primary">
+                <FileSearch size={16} strokeWidth={1.5} className="text-content-secondary" />
+                <h3 className="text-sm font-semibold">Zero-Hallucination Optimization</h3>
+              </div>
+              <p className="text-xs text-content-secondary leading-relaxed">
+                Never fabricates percentages or unpracticed tools. Proposes grounded bullet improvements
+                and flags exactly where missing evidence must be built first.
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-surface-canvas border border-border-subtle rounded-lg p-5 sm:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-border-subtle">
+              <div>
+                <div className="flex items-center gap-2">
+                  <GitCompare size={16} strokeWidth={1.5} className="text-content-secondary" />
+                  <h3 className="text-sm font-semibold text-content-primary">
+                    Deterministic 5-Tier Gap Engine
+                  </h3>
+                </div>
+                <p className="text-xs text-content-secondary mt-1">
+                  Transparent requirement classification rather than opaque scoring.
+                </p>
+              </div>
+              <Button variant="secondary" size="sm" onClick={onEnterApp}>
+                Analyze Your Resume
+              </Button>
+            </div>
+
+            <div className="divide-y divide-border-subtle">
+              <div className="py-3 flex items-start justify-between gap-4">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 size={16} strokeWidth={1.5} className="text-status-success shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-semibold text-content-primary">React.js</div>
+                    <div className="text-xs text-content-secondary mt-0.5">
+                      Listed in resume and corroborated across two production projects.
+                    </div>
+                  </div>
+                </div>
+                <Badge variant="match">Match · Strong</Badge>
+              </div>
+
+              <div className="py-3 flex items-start justify-between gap-4">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle size={16} strokeWidth={1.5} className="text-status-warning shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-semibold text-content-primary">Docker</div>
+                    <div className="text-xs text-content-secondary mt-0.5">
+                      Claimed in skills list, but containerfiles or orchestration are not demonstrated.
+                    </div>
+                  </div>
+                </div>
+                <Badge variant="partial">Weak Evidence</Badge>
+              </div>
+
+              <div className="py-3 flex items-start justify-between gap-4">
+                <div className="flex items-start gap-2.5">
+                  <XCircle size={16} strokeWidth={1.5} className="text-status-error shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-semibold text-content-primary">Automated Testing</div>
+                    <div className="text-xs text-content-secondary mt-0.5">
+                      Required for target role; unit or integration test suites are missing from evidence.
+                    </div>
+                  </div>
+                </div>
+                <Badge variant="gap">Critical Gap</Badge>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 };
