@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import {
-  CheckCircle2,
   RefreshCw,
-  Layers,
   Menu,
   User,
   LogOut,
@@ -27,7 +25,6 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeRole,
   hasResume,
-  hasJob,
   onReset,
   onToggleMobileMenu,
   currentUser,
@@ -45,52 +42,47 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="top-bar">
-      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+      <div className="flex items-center gap-3 min-w-0">
         {/* Mobile Hamburger Button */}
         {onToggleMobileMenu && (
           <button
             onClick={onToggleMobileMenu}
-            className="md:hidden p-2 rounded-lg border border-border-subtle text-content-primary hover:bg-surface-subtle transition-colors"
+            className="md:hidden p-2 rounded-md border border-border-subtle text-content-primary hover:bg-surface-subtle transition-colors"
             aria-label="Toggle navigation menu"
           >
-            <Menu size={20} />
+            <Menu size={18} strokeWidth={1.5} />
           </button>
         )}
 
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <div className="flex items-center gap-2 shrink-0">
           <span
-            style={{
-              width: "8px",
-              height: "8px",
-              borderRadius: "50%",
-              background: hasResume ? "var(--color-match)" : "var(--color-partial)",
-            }}
+            className={`w-2 h-2 rounded-full ${
+              hasResume ? "bg-status-success" : "bg-status-warning"
+            }`}
           />
-          <span style={{ fontSize: "13px", color: "var(--text-secondary)", fontWeight: 600 }}>
+          <span className="text-xs text-content-secondary font-medium">
             {hasResume ? "Evidence Active" : "No Resume"}
           </span>
         </div>
 
-        <div style={{ height: "18px", width: "1px", background: "var(--border-subtle)" }} className="hidden sm:block" />
+        <div className="h-4 w-px bg-border-subtle hidden sm:block" />
 
-        <div style={{ display: "flex", alignItems: "center", gap: "6px" }} className="hidden sm:flex">
-          <span style={{ fontSize: "13px", color: "var(--text-muted)", fontWeight: 500 }}>Target Role:</span>
-          <span
-            style={{
-              fontSize: "13.5px",
-              color: "var(--text-primary)",
-              fontWeight: 700,
-              fontFamily: "var(--font-mono)",
-            }}
-          >
+        <div className="hidden sm:flex items-center gap-2 min-w-0">
+          <span className="text-xs text-content-muted shrink-0">Target Role:</span>
+          <span className="text-sm text-content-primary font-medium font-mono truncate">
             {activeRole}
           </span>
         </div>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+      <div className="flex items-center gap-2 shrink-0">
         {onReset && (
-          <Button variant="outline" size="sm" icon={<RefreshCw size={14} />} onClick={onReset}>
+          <Button
+            variant="outline"
+            size="sm"
+            icon={<RefreshCw size={14} strokeWidth={1.5} />}
+            onClick={onReset}
+          >
             Reset
           </Button>
         )}
@@ -100,28 +92,28 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative">
             <button
               onClick={() => setDropdownOpen((prev) => !prev)}
-              className="flex items-center gap-2.5 p-1.5 pl-2.5 pr-3 rounded-xl border border-border-subtle hover:bg-surface-subtle transition-colors text-left"
+              className="h-9 flex items-center gap-2 px-2.5 rounded-md border border-border-subtle bg-surface-canvas hover:bg-surface-subtle transition-colors text-left"
               data-testid="user-menu-btn"
             >
-              <div className="w-7 h-7 rounded-full bg-blue-100 text-brand-blue font-bold text-xs flex items-center justify-center">
+              <div className="w-6 h-6 rounded-sm bg-brand-light text-brand-dark font-medium text-xs flex items-center justify-center shrink-0">
                 {initials}
               </div>
-              <span className="text-sm font-bold text-content-primary max-w-[140px] truncate hidden sm:inline">
+              <span className="text-sm font-medium text-content-primary max-w-[140px] truncate hidden sm:inline">
                 {currentUser.name}
               </span>
-              <ChevronDown size={14} className="text-slate-400" />
+              <ChevronDown size={14} strokeWidth={1.5} className="text-content-muted shrink-0" />
             </button>
 
             {dropdownOpen && (
               <div
-                className="absolute right-0 mt-2 w-64 bg-white border border-border-subtle rounded-2xl shadow-xl p-2.5 z-50 text-sm animate-fade-in"
+                className="absolute right-0 mt-2 w-64 bg-surface-canvas border border-border-subtle rounded-lg shadow-popover p-2 z-50 text-sm"
                 data-testid="user-dropdown-menu"
               >
-                <div className="px-3.5 py-2.5 border-b border-border-subtle mb-1.5">
-                  <div className="font-bold text-content-primary text-sm truncate">{currentUser.name}</div>
+                <div className="px-3 py-2 border-b border-border-subtle mb-1">
+                  <div className="font-medium text-content-primary text-sm truncate">{currentUser.name}</div>
                   <div className="text-xs text-content-secondary truncate mt-0.5">{currentUser.email}</div>
-                  <div className="mt-1.5 flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
-                    <ShieldCheck size={13} />
+                  <div className="mt-1.5 flex items-center gap-1.5 text-xs text-status-success font-medium">
+                    <ShieldCheck size={14} strokeWidth={1.5} />
                     <span>Verified Account</span>
                   </div>
                 </div>
@@ -132,10 +124,10 @@ export const Header: React.FC<HeaderProps> = ({
                       setDropdownOpen(false);
                       onNavigate("profile");
                     }}
-                    className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-surface-subtle text-content-primary font-semibold text-sm flex items-center gap-2.5 transition-colors"
+                    className="w-full text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-content-primary font-medium text-sm flex items-center gap-2.5 transition-colors"
                     data-testid="menu-profile-btn"
                   >
-                    <User size={16} className="text-slate-500" />
+                    <User size={16} strokeWidth={1.5} className="text-content-muted" />
                     <span>Developer Profile</span>
                   </button>
                 )}
@@ -146,10 +138,10 @@ export const Header: React.FC<HeaderProps> = ({
                       setDropdownOpen(false);
                       onLogout();
                     }}
-                    className="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-red-50 text-red-600 font-semibold text-sm flex items-center gap-2.5 transition-colors"
+                    className="w-full text-left px-3 py-2 rounded-sm hover:bg-red-50 text-status-error font-medium text-sm flex items-center gap-2.5 transition-colors"
                     data-testid="menu-logout-btn"
                   >
-                    <LogOut size={16} />
+                    <LogOut size={16} strokeWidth={1.5} />
                     <span>Sign Out</span>
                   </button>
                 )}
