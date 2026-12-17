@@ -12,9 +12,14 @@ import {
   Target,
   Zap,
   ExternalLink,
+  Terminal,
+  Loader2,
+  Share2,
 } from "lucide-react";
 import type { PublicTwinProfile, RecruiterMatchResponse } from "@skilltwin/contracts";
 import { getPublicTwinProfile, matchRecruiterJobDescription } from "../../api/client.js";
+import { Button } from "../common/Button.js";
+import { Badge } from "../common/Badge.js";
 
 interface PublicTwinViewProps {
   username: string;
@@ -140,10 +145,14 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
 
   if (loading) {
     return (
-      <div className="state-screen" style={{ minHeight: "100vh", background: "#0a0d12" }}>
-        <div className="loader" style={{ width: "40px", height: "40px" }} />
-        <h2 style={{ color: "#dce3f0", margin: "16px 0 6px" }}>Loading Verified Digital Twin...</h2>
-        <p style={{ color: "#7f8ca4", fontSize: "14px", margin: 0 }}>
+      <div className="min-h-screen bg-surface-subtle flex flex-col items-center justify-center px-6 text-center">
+        <div className="w-10 h-10 rounded-md bg-surface-canvas border border-border-subtle flex items-center justify-center text-brand-blue mb-4 shadow-subtle">
+          <Loader2 size={20} strokeWidth={1.5} className="animate-spin" />
+        </div>
+        <h2 className="text-lg font-semibold text-content-primary mb-1">
+          Loading Verified Digital Twin...
+        </h2>
+        <p className="text-sm text-content-secondary">
           Retrieving verified repository evidence and skill proof points for @{username}
         </p>
       </div>
@@ -152,40 +161,22 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
 
   if (error || !profile) {
     return (
-      <div className="state-screen" style={{ minHeight: "100vh", background: "#0a0d12" }}>
-        <div
-          style={{
-            width: "56px",
-            height: "56px",
-            borderRadius: "50%",
-            background: "#2a1518",
-            border: "1px solid #5a262a",
-            display: "grid",
-            placeItems: "center",
-            color: "#ffad9e",
-            fontSize: "24px",
-          }}
-        >
-          <X size={24} strokeWidth={1.5} />
+      <div className="min-h-screen bg-surface-subtle flex flex-col items-center justify-center px-6 text-center">
+        <div className="w-12 h-12 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-status-error mb-4">
+          <X size={22} strokeWidth={1.5} />
         </div>
-        <h2 style={{ color: "#e9edf5", margin: "16px 0 6px" }}>Dossier Not Available</h2>
-        <p style={{ color: "#93a0b4", maxWidth: "460px", lineHeight: "1.6" }}>
-          The requested profile <strong>@{username}</strong> was not found or has been set to private by the developer.
+        <h2 className="text-xl font-semibold text-content-primary mb-2">Dossier Not Available</h2>
+        <p className="text-sm text-content-secondary max-w-md leading-relaxed mb-6">
+          The requested profile <strong className="text-content-primary">@{username}</strong> was not
+          found or has been set to private by the developer.
         </p>
-        <div style={{ display: "flex", gap: "12px", marginTop: "16px" }}>
-          <button
-            onClick={() => onNavigate("landing")}
-            className="outline-button"
-            style={{ padding: "10px 18px" }}
-          >
+        <div className="flex items-center gap-3">
+          <Button variant="outline" size="md" onClick={() => onNavigate("landing")}>
             SkillTwin Home
-          </button>
-          <button
-            onClick={() => onNavigate("signup")}
-            className="primary-button small"
-          >
+          </Button>
+          <Button variant="primary" size="md" onClick={() => onNavigate("signup")}>
             Create Your Own Twin
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -207,318 +198,162 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
     { id: "core", label: "Core Tech" },
   ];
 
+  const initials = (profile.name || "DT")
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
+
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0d12", color: "#e9edf5" }}>
+    <div className="min-h-screen bg-surface-subtle text-content-primary">
       {/* Toast Notification */}
       {toastMessage && (
-        <div
-          style={{
-            position: "fixed",
-            bottom: "24px",
-            right: "24px",
-            background: "#16342b",
-            color: "#8fe0b9",
-            border: "1px solid #285444",
-            padding: "12px 20px",
-            borderRadius: "8px",
-            boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
-            zIndex: 9999,
-            fontWeight: 600,
-            fontSize: "13px",
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-          }}
-        >
-          {toastMessage}
+        <div className="fixed bottom-6 right-6 z-50 bg-content-primary text-white px-4 py-3 rounded-md shadow-popover text-xs font-medium flex items-center gap-2">
+          <Check size={14} strokeWidth={1.75} className="text-emerald-400" />
+          <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Top Header Navigation */}
-      <header
-        style={{
-          borderBottom: "1px solid #1a2332",
-          background: "rgba(10, 13, 18, 0.85)",
-          backdropFilter: "blur(12px)",
-          position: "sticky",
-          top: 0,
-          zIndex: 100,
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1180px",
-            margin: "0 auto",
-            padding: "14px 24px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "12px",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+      <header className="border-b border-border-subtle bg-surface-canvas sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto min-h-[56px] px-4 sm:px-6 py-2 flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-3">
             <button
               onClick={() => onNavigate("landing")}
-              style={{
-                border: 0,
-                background: "transparent",
-                color: "#e9edf5",
-                fontSize: "21px",
-                fontWeight: 600,
-                cursor: "pointer",
-                letterSpacing: "-0.04em",
-                padding: 0,
-              }}
+              className="flex items-center gap-2 bg-transparent border-0 p-0 cursor-pointer text-left"
             >
-              Skill<span style={{ color: "#9db5ff" }}>Twin</span>
+              <span className="w-7 h-7 rounded-sm bg-brand-blue flex items-center justify-center text-white shrink-0">
+                <Terminal size={15} strokeWidth={1.5} />
+              </span>
+              <span className="text-base font-semibold tracking-tight text-content-primary">
+                Skill<span className="text-brand-blue">Twin</span>
+              </span>
             </button>
-            <span
-              style={{
-                padding: "4px 10px",
-                borderRadius: "6px",
-                fontSize: "12px",
-                background: "#15241f",
-                color: "#82d7ad",
-                border: "1px solid #264a3d",
-                fontWeight: 600,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-              }}
-            >
-              <span
-                style={{
-                  width: "7px",
-                  height: "7px",
-                  borderRadius: "50%",
-                  background: "#82d7ad",
-                }}
-              />
-              Verified Dossier
-            </span>
+            <Badge variant="match">
+              <span className="w-1.5 h-1.5 rounded-full bg-status-success inline-block" />
+              <span>Verified Dossier</span>
+            </Badge>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <button
+          <div className="flex items-center gap-2 flex-wrap">
+            <Button
+              variant="outline"
+              size="sm"
+              icon={<Link2 size={14} strokeWidth={1.5} />}
               onClick={handleCopyLink}
-              className="outline-button"
-              style={{
-                fontSize: "13.5px",
-                padding: "9px 16px",
-                fontWeight: 600,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "7px",
-              }}
             >
-              <Link2 size={14} strokeWidth={1.5} />
-              <span>Copy URL</span>
-            </button>
+              Copy URL
+            </Button>
 
-            <button
+            <Button
+              variant="outline"
+              size="sm"
+              icon={<Share2 size={14} strokeWidth={1.5} />}
               onClick={handleShareLinkedIn}
-              className="outline-button"
-              style={{
-                fontSize: "13.5px",
-                padding: "9px 16px",
-                fontWeight: 600,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "7px",
-              }}
             >
               Share Dossier
-            </button>
+            </Button>
 
             {isOwner ? (
-              <button
+              <Button
+                variant="primary"
+                size="sm"
+                icon={<Pencil size={14} strokeWidth={1.5} />}
                 onClick={() => onNavigate("profile")}
-                className="primary-button small"
-                style={{ fontSize: "13.5px", padding: "9px 16px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "7px" }}
               >
-                <Pencil size={14} strokeWidth={1.5} />
-                <span>Edit Settings</span>
-              </button>
+                Edit Settings
+              </Button>
             ) : (
-              <button
+              <Button
+                variant="primary"
+                size="sm"
+                icon={<Zap size={14} strokeWidth={1.5} />}
                 onClick={() => onNavigate("signup")}
-                className="primary-button small"
-                style={{ fontSize: "13.5px", padding: "9px 16px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "7px" }}
               >
-                <Zap size={14} strokeWidth={1.5} />
-                <span>Claim Your Twin</span>
-              </button>
+                Claim Your Twin
+              </Button>
             )}
           </div>
         </div>
       </header>
 
       {/* Main Container */}
-      <main style={{ maxWidth: "1180px", margin: "0 auto", padding: "40px 24px 80px" }}>
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-20 space-y-8">
         {/* Candidate Hero Card */}
-        <div
-          style={{
-            background: "radial-gradient(ellipse at 85% 15%, #18253c 0%, #10151f 70%)",
-            border: "1px solid #24334a",
-            borderRadius: "14px",
-            padding: "36px",
-            marginBottom: "32px",
-            boxShadow: "0 12px 32px rgba(0,0,0,0.3)",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-start",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "24px",
-            }}
-          >
+        <section className="bg-surface-canvas border border-border-subtle rounded-lg p-6 sm:p-8 shadow-card">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             {/* Avatar & Core Identity */}
-            <div style={{ display: "flex", gap: "24px", alignItems: "flex-start" }}>
-              <div style={{ position: "relative" }}>
-                <img
-                  src={profile.avatarUrl}
-                  alt={profile.name}
-                  style={{
-                    width: "92px",
-                    height: "92px",
-                    borderRadius: "18px",
-                    border: "2px solid #3d5175",
-                    objectFit: "cover",
-                    background: "#182236",
-                  }}
-                />
+            <div className="flex flex-col sm:flex-row gap-5 items-start">
+              <div className="relative shrink-0">
+                {profile.avatarUrl ? (
+                  <img
+                    src={profile.avatarUrl}
+                    alt={profile.name}
+                    className="w-20 h-20 rounded-md border border-border-subtle object-cover bg-surface-muted"
+                  />
+                ) : (
+                  <div className="w-20 h-20 rounded-md border border-border-subtle bg-brand-light text-brand-dark flex items-center justify-center text-xl font-semibold">
+                    {initials}
+                  </div>
+                )}
                 <div
                   title="SkillTwin Verified Engineer"
-                  style={{
-                    position: "absolute",
-                    bottom: "-4px",
-                    right: "-4px",
-                    width: "26px",
-                    height: "26px",
-                    borderRadius: "50%",
-                    background: "#16342b",
-                    border: "2px solid #0a0d12",
-                    display: "grid",
-                    placeItems: "center",
-                    color: "#8fe0b9",
-                    fontSize: "13px",
-                    fontWeight: 600,
-                  }}
+                  className="absolute -bottom-1 -right-1 w-6 h-6 rounded-sm bg-emerald-50 border border-emerald-200 flex items-center justify-center text-status-success"
                 >
-                  <Check size={14} strokeWidth={2} />
+                  <Check size={13} strokeWidth={2} />
                 </div>
               </div>
 
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-                  <h1
-                    style={{
-                      margin: 0,
-                      fontSize: "34px",
-                      letterSpacing: "-0.04em",
-                      fontWeight: 600,
-                      color: "#fff",
-                    }}
-                  >
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-content-primary">
                     {profile.name}
                   </h1>
-                  <span style={{ color: "#8a9ab2", fontSize: "15px", fontWeight: 500 }}>@{profile.username}</span>
-                  <span
-                    style={{
-                      padding: "4px 12px",
-                      borderRadius: "12px",
-                      fontSize: "13px",
-                      background: "#1e293d",
-                      color: "#a9bbff",
-                      border: "1px solid #33466d",
-                      fontWeight: 700,
-                    }}
-                  >
-                    {profile.targetRole}
-                  </span>
+                  <span className="text-sm font-mono text-content-muted">@{profile.username}</span>
+                  <Badge variant="neutral">{profile.targetRole}</Badge>
                 </div>
 
-                <p
-                  style={{
-                    margin: "10px 0 12px",
-                    color: "#d2deed",
-                    fontSize: "18px",
-                    fontWeight: 500,
-                    lineHeight: "1.5",
-                  }}
-                >
+                <p className="mt-2 text-base font-medium text-content-primary leading-snug">
                   {profile.headline}
                 </p>
 
-                <p
-                  style={{
-                    margin: 0,
-                    color: "#94a3b8",
-                    fontSize: "15px",
-                    maxWidth: "720px",
-                    lineHeight: "1.65",
-                  }}
-                >
-                  {profile.bio}
-                </p>
+                {profile.bio && (
+                  <p className="mt-2 text-sm text-content-secondary max-w-2xl leading-relaxed">
+                    {profile.bio}
+                  </p>
+                )}
 
-                {/* Candidate Custom Pitch Banner */}
                 {profile.customPitch && (
-                  <div
-                    style={{
-                      marginTop: "16px",
-                      padding: "14px 18px",
-                      background: "rgba(157, 181, 255, 0.07)",
-                      border: "1px solid rgba(157, 181, 255, 0.22)",
-                      borderRadius: "10px",
-                      fontSize: "14.5px",
-                      color: "#c8d4ff",
-                      lineHeight: "1.6",
-                    }}
-                  >
-                    <strong style={{ color: "#fff" }}>Developer Pitch:</strong> {profile.customPitch}
+                  <div className="mt-4 px-4 py-3 bg-surface-subtle border-l-2 border-brand-blue rounded-r-md text-sm text-content-secondary leading-relaxed">
+                    <strong className="text-content-primary font-medium">Developer Pitch:</strong>{" "}
+                    {profile.customPitch}
                   </div>
                 )}
               </div>
             </div>
 
             {/* Social & Contact Actions */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px", minWidth: "190px" }}>
+            <div className="flex flex-col gap-2 min-w-[200px] shrink-0">
               {profile.socials.contactEmail && (
                 <a
                   href={`mailto:${profile.socials.contactEmail}?subject=${encodeURIComponent(
                     `Interview Opportunity via SkillTwin: ${profile.targetRole}`
                   )}`}
-                  className="primary-button small"
-                  style={{ textAlign: "center", textDecoration: "none", fontSize: "14px", padding: "10px 18px", fontWeight: 600, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
+                  className="btn btn-primary w-full justify-center no-underline"
                 >
                   <Mail size={15} strokeWidth={1.5} />
                   <span>Contact Candidate</span>
                 </a>
               )}
 
-              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <div className="flex gap-2 flex-wrap">
                 {profile.socials.github && (
                   <a
                     href={profile.socials.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="outline-button"
-                    style={{
-                      padding: "9px 14px",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      textDecoration: "none",
-                      flex: 1,
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "6px",
-                    }}
+                    className="btn btn-outline btn-sm flex-1 justify-center no-underline"
                   >
                     <GitBranch size={14} strokeWidth={1.5} />
                     <span>GitHub</span>
@@ -529,18 +364,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                     href={profile.socials.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="outline-button"
-                    style={{
-                      padding: "9px 14px",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      textDecoration: "none",
-                      flex: 1,
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "6px",
-                    }}
+                    className="btn btn-outline btn-sm flex-1 justify-center no-underline"
                   >
                     <ExternalLink size={14} strokeWidth={1.5} />
                     <span>LinkedIn</span>
@@ -551,18 +375,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                     href={profile.socials.portfolio}
                     target="_blank"
                     rel="noreferrer"
-                    className="outline-button"
-                    style={{
-                      padding: "9px 14px",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      textDecoration: "none",
-                      flex: 1,
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "6px",
-                    }}
+                    className="btn btn-outline btn-sm flex-1 justify-center no-underline"
                   >
                     <Globe size={14} strokeWidth={1.5} />
                     <span>Portfolio</span>
@@ -572,153 +385,69 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             </div>
           </div>
 
-          {/* Verified Proof Badges Ribbon */}
-          <div
-            style={{
-              marginTop: "28px",
-              paddingTop: "24px",
-              borderTop: "1px solid #1f2c42",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-              gap: "14px",
-            }}
-          >
-            <div
-              style={{
-                background: "#0c1119",
-                border: "1px solid #1c2638",
-                borderRadius: "10px",
-                padding: "16px",
-                display: "flex",
-                alignItems: "center",
-                gap: "14px",
-              }}
-            >
-              <ShieldCheck size={22} strokeWidth={1.5} style={{ color: "#8fe0b9", flexShrink: 0 }} />
+          {/* Verified Proof Metrics Ribbon */}
+          <div className="mt-6 pt-6 border-t border-border-subtle grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="bg-surface-subtle border border-border-subtle rounded-md p-4 flex items-center gap-3">
+              <ShieldCheck size={18} strokeWidth={1.5} className="text-status-success shrink-0" />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
-                  Candidate Identity
-                </div>
-                <div style={{ fontSize: "15px", color: "#8fe0b9", fontWeight: 600, marginTop: "2px" }}>
+                <div className="text-xs text-content-muted">Candidate Identity</div>
+                <div className="text-sm font-semibold text-status-success mt-0.5">
                   Email & Domain Verified
                 </div>
               </div>
             </div>
 
-            <div
-              style={{
-                background: "#0c1119",
-                border: "1px solid #1c2638",
-                borderRadius: "10px",
-                padding: "16px",
-                display: "flex",
-                alignItems: "center",
-                gap: "14px",
-              }}
-            >
-              <GitBranch size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
+            <div className="bg-surface-subtle border border-border-subtle rounded-md p-4 flex items-center gap-3">
+              <GitBranch size={18} strokeWidth={1.5} className="text-content-secondary shrink-0" />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
-                  Codebase Signals
-                </div>
-                <div className="tabular-nums" style={{ fontSize: "15px", color: "#d9e0ed", fontWeight: 600, marginTop: "2px" }}>
+                <div className="text-xs text-content-muted">Codebase Signals</div>
+                <div className="text-sm font-semibold text-content-primary tabular-nums mt-0.5">
                   {profile.verifiedBadges.totalRepositoriesAnalyzed} Repositories Verified
                 </div>
               </div>
             </div>
 
-            <div
-              style={{
-                background: "#0c1119",
-                border: "1px solid #1c2638",
-                borderRadius: "10px",
-                padding: "16px",
-                display: "flex",
-                alignItems: "center",
-                gap: "14px",
-              }}
-            >
-              <BarChart2 size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
+            <div className="bg-surface-subtle border border-border-subtle rounded-md p-4 flex items-center gap-3">
+              <BarChart2 size={18} strokeWidth={1.5} className="text-content-secondary shrink-0" />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
-                  Code Volume Analyzed
-                </div>
-                <div className="tabular-nums" style={{ fontSize: "15px", color: "#d9e0ed", fontWeight: 600, marginTop: "2px" }}>
+                <div className="text-xs text-content-muted">Code Volume Analyzed</div>
+                <div className="text-sm font-semibold text-content-primary tabular-nums mt-0.5">
                   {(profile.verifiedBadges.totalLinesOfCode || 28000).toLocaleString()} LOC
                 </div>
               </div>
             </div>
 
-            <div
-              style={{
-                background: "#0c1119",
-                border: "1px solid #1c2638",
-                borderRadius: "10px",
-                padding: "16px",
-                display: "flex",
-                alignItems: "center",
-                gap: "14px",
-              }}
-            >
-              <Zap size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
+            <div className="bg-surface-subtle border border-border-subtle rounded-md p-4 flex items-center gap-3">
+              <Zap size={18} strokeWidth={1.5} className="text-brand-blue shrink-0" />
               <div>
-                <div style={{ fontSize: "12px", color: "#8a9ab2", fontWeight: 500 }}>
-                  Production Readiness
-                </div>
-                <div className="tabular-nums" style={{ fontSize: "15px", color: "#9db5ff", fontWeight: 600, marginTop: "2px" }}>
+                <div className="text-xs text-content-muted">Production Readiness</div>
+                <div className="text-sm font-semibold text-brand-dark tabular-nums mt-0.5">
                   {profile.stats.readinessScore || 88}% Readiness Score
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* INTERACTIVE RECRUITER JD MATCHER SECTION */}
-        <section
-          style={{
-            background: "linear-gradient(135deg, #131c2d 0%, #0d131f 100%)",
-            border: "1px solid #2b3d5c",
-            borderRadius: "14px",
-            padding: "32px",
-            marginBottom: "36px",
-            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.4)",
-          }}
-        >
-          <div style={{ marginBottom: "20px" }}>
-            <div
-              style={{
-                color: "#9db5ff",
-                fontSize: "12px",
-                fontWeight: 600,
-                marginBottom: "8px",
-              }}
-            >
+        {/* Interactive Recruiter JD Matcher */}
+        <section className="bg-surface-canvas border border-border-subtle rounded-lg p-6 sm:p-8 shadow-card">
+          <div className="mb-5">
+            <div className="text-xs font-medium text-brand-blue mb-1">
               Interactive Recruiter Tool
             </div>
-            <h2
-              style={{
-                margin: "0 0 8px",
-                fontSize: "27px",
-                fontWeight: 600,
-                letterSpacing: "-0.03em",
-                color: "#fff",
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-              }}
-            >
-              <Target size={22} strokeWidth={1.5} style={{ color: "#9db5ff", flexShrink: 0 }} />
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-content-primary flex items-center gap-2.5">
+              <Target size={20} strokeWidth={1.5} className="text-brand-blue shrink-0" />
               <span>Test Candidate Fit Against Your Job Description</span>
             </h2>
-            <p style={{ margin: 0, color: "#a3b3cc", fontSize: "15.5px", lineHeight: "1.6" }}>
+            <p className="text-sm text-content-secondary mt-1.5 leading-relaxed max-w-3xl">
               Paste your company's job description or choose a preset. SkillTwin will cross-reference your
               stack against {profile.name}'s verified GitHub repositories and codebase proof.
             </p>
           </div>
 
           {/* Preset Buttons */}
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "18px" }}>
-            <span style={{ fontSize: "13px", fontWeight: 600, color: "#8a9ab2", alignSelf: "center", marginRight: "4px" }}>
+          <div className="flex items-center gap-2 flex-wrap mb-4">
+            <span className="text-xs font-medium text-content-muted mr-1">
               Quick Presets:
             </span>
             {SAMPLE_JD_PRESETS.map((preset, idx) => (
@@ -726,16 +455,11 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 key={idx}
                 type="button"
                 onClick={() => handleApplyPreset(preset)}
-                style={{
-                  background: selectedRoleTitle === preset.title ? "#26395b" : "#131a26",
-                  color: selectedRoleTitle === preset.title ? "#c2ceff" : "#93a0b4",
-                  border: selectedRoleTitle === preset.title ? "1px solid #9db5ff" : "1px solid #202d42",
-                  borderRadius: "8px",
-                  padding: "8px 14px",
-                  fontSize: "13px",
-                  fontWeight: selectedRoleTitle === preset.title ? 600 : 500,
-                  cursor: "pointer",
-                }}
+                className={`px-3 py-1.5 rounded-md text-xs border transition-colors ${
+                  selectedRoleTitle === preset.title
+                    ? "bg-brand-light border-blue-200 text-brand-dark font-semibold"
+                    : "bg-surface-subtle border-border-subtle text-content-secondary hover:text-content-primary hover:bg-surface-muted font-medium"
+                }`}
               >
                 {preset.title}
               </button>
@@ -743,125 +467,83 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
           </div>
 
           {/* JD Input Area */}
-          <div style={{ marginBottom: "18px" }}>
+          <div className="mb-4">
             <textarea
               value={jdText}
               onChange={(e) => setJdText(e.target.value)}
               placeholder="Paste your job description requirements, responsibilities, or tech stack here..."
               rows={5}
-              style={{
-                width: "100%",
-                background: "#080c12",
-                border: "1px solid #28374d",
-                borderRadius: "10px",
-                padding: "16px",
-                color: "#e9edf5",
-                fontSize: "14.5px",
-                fontFamily: "inherit",
-                lineHeight: "1.65",
-                boxSizing: "border-box",
-                outline: "none",
-                resize: "vertical",
-              }}
+              className="w-full bg-surface-subtle border border-border-subtle rounded-md p-4 text-sm text-content-primary leading-relaxed resize-y focus:bg-surface-canvas"
             />
             {matchError && (
-              <div style={{ color: "#ffad9e", fontSize: "13px", marginTop: "6px" }}>
+              <div className="text-status-error text-xs mt-1.5 font-medium">
                 {matchError}
               </div>
             )}
           </div>
 
-          <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-            <button
+          <div className="flex items-center gap-3 flex-wrap">
+            <Button
+              variant="primary"
+              size="lg"
               onClick={handleRunMatch}
-              disabled={matchingLoading || !jdText.trim()}
-              className="primary-button"
-              style={{ padding: "12px 24px", fontSize: "14.5px", fontWeight: 700 }}
+              loading={matchingLoading}
+              disabled={!jdText.trim()}
             >
               {matchingLoading ? "Analyzing Candidate Proof..." : "Verify Candidate Fit (1s)"}
-            </button>
+            </Button>
             {jdText && (
-              <button
+              <Button
+                variant="outline"
+                size="md"
                 onClick={() => {
                   setJdText("");
                   setMatchResult(null);
                   setSelectedRoleTitle("");
                 }}
-                className="outline-button"
-                style={{ padding: "11px 18px", fontSize: "13.5px" }}
               >
                 Clear
-              </button>
+              </Button>
             )}
           </div>
 
           {/* Match Result Display */}
           {matchResult && (
-            <div
-              style={{
-                marginTop: "26px",
-                padding: "26px",
-                background: "#0a0f17",
-                border: "1px solid #2c4161",
-                borderRadius: "12px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                  gap: "18px",
-                  marginBottom: "20px",
-                }}
-              >
+            <div className="mt-6 p-5 sm:p-6 bg-surface-subtle border border-border-subtle rounded-lg space-y-5">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-border-subtle">
                 <div>
-                  <div style={{ fontSize: "12px", fontWeight: 500, color: "#8a9ab2" }}>
+                  <div className="text-xs font-medium text-content-muted">
                     Verified Match Score
                   </div>
                   <div
-                    className="tabular-nums"
-                    style={{
-                      fontSize: "38px",
-                      fontWeight: 600,
-                      color: matchResult.matchPercentage >= 75 ? "#8fe0b9" : "#f0ce83",
-                      letterSpacing: "-0.04em",
-                      marginTop: "2px",
-                    }}
+                    className={`text-3xl font-semibold tabular-nums tracking-tight mt-0.5 ${
+                      matchResult.matchPercentage >= 75 ? "text-status-success" : "text-status-warning"
+                    }`}
                   >
                     {matchResult.matchPercentage}%{" "}
-                    <span style={{ fontSize: "18px", fontWeight: 600, color: "#9db5ff" }}>
+                    <span className="text-base font-medium text-content-secondary">
                       ({matchResult.matchLevel} Fit)
                     </span>
                   </div>
                 </div>
 
-                <div style={{ textAlign: "right", maxWidth: "480px" }}>
-                  <p style={{ margin: 0, fontSize: "14.5px", color: "#c8d4ff", lineHeight: "1.6" }}>
-                    {matchResult.summary}
-                  </p>
-                </div>
+                <p className="text-sm text-content-secondary max-w-xl leading-relaxed">
+                  {matchResult.summary}
+                </p>
               </div>
 
               {/* Strengths Highlights */}
-              <div style={{ marginBottom: "22px" }}>
-                <div style={{ fontSize: "13.5px", color: "#8a9ab2", fontWeight: 700, marginBottom: "10px" }}>
-                  Verified Candidate Strengths:
+              <div>
+                <div className="text-xs font-semibold text-content-primary mb-2.5">
+                  Verified Candidate Strengths
                 </div>
-                <div style={{ display: "grid", gap: "8px" }}>
+                <div className="grid gap-2">
                   {matchResult.strengths.map((str, i) => (
                     <div
                       key={i}
-                      style={{
-                        fontSize: "14.5px",
-                        color: "#e2e8f0",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "10px",
-                      }}
+                      className="text-sm text-content-primary flex items-start gap-2.5"
                     >
-                      <Check size={14} strokeWidth={2} style={{ color: "#8fe0b9", flexShrink: 0 }} />
+                      <Check size={15} strokeWidth={2} className="text-status-success shrink-0 mt-0.5" />
                       <span>{str}</span>
                     </div>
                   ))}
@@ -869,67 +551,24 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
               </div>
 
               {/* Skills Match vs Missing Comparison */}
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                  gap: "20px",
-                }}
-              >
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Matching Skills */}
-                <div
-                  style={{
-                    background: "#0d1421",
-                    border: "1px solid #1c2b42",
-                    borderRadius: "10px",
-                    padding: "18px",
-                  }}
-                >
-                  <div
-                    style={{
-                      color: "#8fe0b9",
-                      fontSize: "13.5px",
-                      fontWeight: 600,
-                      marginBottom: "14px",
-                    }}
-                  >
+                <div className="bg-surface-canvas border border-border-subtle rounded-md p-4">
+                  <div className="text-xs font-semibold text-status-success mb-3">
                     Matching Skills with Evidence ({matchResult.matchingSkills.length})
                   </div>
-                  <div style={{ display: "grid", gap: "12px" }}>
+                  <div className="grid gap-2.5">
                     {matchResult.matchingSkills.map((m, idx) => (
                       <div
                         key={idx}
-                        style={{
-                          background: "#10192a",
-                          border: "1px solid #233450",
-                          borderRadius: "8px",
-                          padding: "12px 14px",
-                        }}
+                        className="bg-surface-subtle border border-border-subtle rounded-sm p-3"
                       >
-                        <div
-                          style={{
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            marginBottom: "5px",
-                          }}
-                        >
-                          <strong style={{ fontSize: "15px", color: "#fff", fontWeight: 700 }}>{m.skill}</strong>
-                          <span
-                            style={{
-                              fontSize: "11px",
-                              padding: "3px 8px",
-                              background: "#192842",
-                              color: "#a9bbff",
-                              borderRadius: "4px",
-                              fontWeight: 600,
-                            }}
-                          >
-                            {m.category}
-                          </span>
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <strong className="text-sm font-semibold text-content-primary">{m.skill}</strong>
+                          <Badge variant="neutral">{m.category}</Badge>
                         </div>
                         {m.verifiedEvidence && (
-                          <div style={{ fontSize: "13px", color: "#9db5ff", lineHeight: "1.5" }}>
+                          <div className="text-xs text-content-secondary leading-relaxed">
                             {m.verifiedEvidence}
                           </div>
                         )}
@@ -939,41 +578,20 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 </div>
 
                 {/* Missing Skills */}
-                <div
-                  style={{
-                    background: "#0d1421",
-                    border: "1px solid #1c2b42",
-                    borderRadius: "10px",
-                    padding: "18px",
-                  }}
-                >
-                  <div
-                    style={{
-                      color: "#8a9ab2",
-                      fontSize: "13.5px",
-                      fontWeight: 600,
-                      marginBottom: "14px",
-                    }}
-                  >
+                <div className="bg-surface-canvas border border-border-subtle rounded-md p-4">
+                  <div className="text-xs font-semibold text-content-secondary mb-3">
                     Unverified / Growth Areas ({matchResult.missingSkills.length})
                   </div>
                   {matchResult.missingSkills.length === 0 ? (
-                    <div style={{ color: "#8fe0b9", fontSize: "14px" }}>
+                    <div className="text-sm text-status-success">
                       No missing requirements detected. Complete match with this job description.
                     </div>
                   ) : (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    <div className="flex flex-wrap gap-2">
                       {matchResult.missingSkills.map((sk, idx) => (
                         <span
                           key={idx}
-                          style={{
-                            padding: "7px 14px",
-                            background: "#151b26",
-                            border: "1px solid #2a3447",
-                            borderRadius: "6px",
-                            fontSize: "13.5px",
-                            color: "#94a3b8",
-                          }}
+                          className="px-3 py-1.5 bg-surface-subtle border border-border-subtle rounded-sm text-xs font-medium text-content-secondary"
                         >
                           {sk}
                         </span>
@@ -986,43 +604,29 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
           )}
         </section>
 
-        {/* VERIFIED SKILLS MATRIX SECTION */}
-        <section style={{ marginBottom: "44px" }}>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "14px",
-              marginBottom: "20px",
-            }}
-          >
+        {/* Verified Skills Matrix Section */}
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h2 style={{ margin: "0 0 6px", fontSize: "25px", fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>
+              <h2 className="text-xl font-semibold tracking-tight text-content-primary">
                 Verified Skill Competencies
               </h2>
-              <p style={{ margin: 0, color: "#8ca0b8", fontSize: "15px" }}>
+              <p className="text-sm text-content-secondary mt-1">
                 Extracted and verified across repositories, unit tests, and production architectures.
               </p>
             </div>
 
-            {/* Category Filter Pills */}
-            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            {/* Category Filter Tabs */}
+            <div className="flex gap-2 flex-wrap">
               {categories.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => setSelectedCategory(c.id)}
-                  style={{
-                    background: selectedCategory === c.id ? "#20304a" : "#101621",
-                    color: selectedCategory === c.id ? "#c2ceff" : "#8a9ab2",
-                    border: selectedCategory === c.id ? "1px solid #9db5ff" : "1px solid #1c2637",
-                    borderRadius: "8px",
-                    padding: "8px 16px",
-                    fontSize: "13.5px",
-                    cursor: "pointer",
-                    fontWeight: selectedCategory === c.id ? 700 : 500,
-                  }}
+                  className={`px-3 py-1.5 rounded-md text-xs border transition-colors ${
+                    selectedCategory === c.id
+                      ? "bg-brand-light border-blue-200 text-brand-dark font-semibold"
+                      : "bg-surface-canvas border-border-subtle text-content-secondary hover:text-content-primary hover:bg-surface-muted font-medium"
+                  }`}
                 >
                   {c.label}
                 </button>
@@ -1030,82 +634,30 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
             </div>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-              gap: "16px",
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredSkills.map((skill, idx) => (
               <div
                 key={idx}
-                style={{
-                  background: "#10151f",
-                  border: "1px solid #1e2a3c",
-                  borderRadius: "12px",
-                  padding: "20px",
-                  transition: "border-color 0.2s ease",
-                }}
+                className="bg-surface-canvas border border-border-subtle rounded-lg p-5 shadow-subtle hover:border-border-strong transition-colors"
               >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "start",
-                    marginBottom: "10px",
-                  }}
-                >
-                  <h3 style={{ margin: 0, fontSize: "17.5px", color: "#fff", fontWeight: 700 }}>
+                <div className="flex items-start justify-between gap-2 mb-2.5">
+                  <h3 className="text-base font-semibold text-content-primary">
                     {skill.name}
                   </h3>
-                  <span
-                    style={{
-                      fontSize: "12px",
-                      textTransform: "capitalize",
-                      padding: "4px 10px",
-                      borderRadius: "6px",
-                      fontWeight: 600,
-                      background:
-                        skill.level === "advanced" || skill.level === "expert"
-                          ? "#162b47"
-                          : "#1a2333",
-                      color:
-                        skill.level === "advanced" || skill.level === "expert"
-                          ? "#9db5ff"
-                          : "#8998af",
-                    }}
-                  >
-                    {skill.level}
-                  </span>
+                  <Badge variant={skill.level === "advanced" || skill.level === "expert" ? "match" : "neutral"}>
+                    <span className="capitalize">{skill.level}</span>
+                  </Badge>
                 </div>
 
                 {skill.verifiedByGithub && (
-                  <div
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      fontSize: "12.5px",
-                      color: "#8fe0b9",
-                      fontWeight: 700,
-                      marginBottom: "8px",
-                    }}
-                  >
+                  <div className="inline-flex items-center gap-1.5 text-xs text-status-success font-medium mb-2">
                     <Check size={13} strokeWidth={2} />
                     <span>Verified in GitHub Code</span>
                   </div>
                 )}
 
                 {skill.evidenceSnippet && (
-                  <p
-                    style={{
-                      margin: "4px 0 0",
-                      fontSize: "13.5px",
-                      color: "#8da0b8",
-                      lineHeight: "1.55",
-                    }}
-                  >
+                  <p className="text-xs text-content-secondary leading-relaxed">
                     {skill.evidenceSnippet}
                   </p>
                 )}
@@ -1114,47 +666,26 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
           </div>
         </section>
 
-        {/* FEATURED PROJECTS & REPOSITORIES SECTION */}
-        <section style={{ marginBottom: "44px" }}>
-          <div style={{ marginBottom: "20px" }}>
-            <h2 style={{ margin: "0 0 6px", fontSize: "25px", fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>
+        {/* Featured Repositories & Star Projects Section */}
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-content-primary">
               Featured Repositories & Star Projects
             </h2>
-            <p style={{ margin: 0, color: "#8ca0b8", fontSize: "15px" }}>
+            <p className="text-sm text-content-secondary mt-1">
               Production repositories inspected by the SkillTwin evidence engine.
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-              gap: "20px",
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {profile.featuredProjects.map((project, idx) => (
               <div
                 key={idx}
-                style={{
-                  background: "#101622",
-                  border: "1px solid #202c3e",
-                  borderRadius: "12px",
-                  padding: "24px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
+                className="bg-surface-canvas border border-border-subtle rounded-lg p-6 shadow-subtle flex flex-col justify-between gap-4"
               >
                 <div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      marginBottom: "10px",
-                    }}
-                  >
-                    <h3 style={{ margin: 0, fontSize: "18.5px", color: "#fff", fontWeight: 700 }}>
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                    <h3 className="text-base font-semibold text-content-primary">
                       {project.name}
                     </h3>
                     {project.repoUrl && (
@@ -1162,43 +693,24 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                         href={project.repoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        style={{
-                          color: "#9db5ff",
-                          fontSize: "13.5px",
-                          textDecoration: "none",
-                          fontWeight: 700,
-                        }}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-brand-blue hover:underline shrink-0"
                       >
-                        GitHub ↗
+                        <span>GitHub</span>
+                        <ExternalLink size={12} strokeWidth={1.5} />
                       </a>
                     )}
                   </div>
 
-                  <p
-                    style={{
-                      margin: "0 0 16px",
-                      color: "#a3b3cc",
-                      fontSize: "14.5px",
-                      lineHeight: "1.65",
-                    }}
-                  >
+                  <p className="text-sm text-content-secondary leading-relaxed mb-4">
                     {project.description}
                   </p>
 
                   {/* Languages Tags */}
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "16px" }}>
+                  <div className="flex flex-wrap gap-1.5 mb-4">
                     {project.languages.map((lang, lIdx) => (
                       <span
                         key={lIdx}
-                        style={{
-                          padding: "4px 10px",
-                          borderRadius: "6px",
-                          fontSize: "12px",
-                          fontWeight: 600,
-                          background: "#182234",
-                          color: "#a9bbff",
-                          border: "1px solid #28374d",
-                        }}
+                        className="px-2.5 py-0.5 rounded-sm text-xs font-medium bg-surface-muted text-content-primary border border-border-subtle"
                       >
                         {lang}
                       </span>
@@ -1207,19 +719,14 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
 
                   {/* Architecture Highlights */}
                   {project.architectureHighlights && project.architectureHighlights.length > 0 && (
-                    <div style={{ display: "grid", gap: "6px", marginBottom: "16px" }}>
+                    <div className="grid gap-1.5">
                       {project.architectureHighlights.map((arch, aIdx) => (
                         <div
                           key={aIdx}
-                          style={{
-                            fontSize: "13.5px",
-                            color: "#8fe0b9",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
+                          className="text-xs text-content-secondary flex items-center gap-2"
                         >
-                          <span style={{ fontWeight: 600 }}>•</span> {arch}
+                          <Check size={13} strokeWidth={2} className="text-status-success shrink-0" />
+                          <span>{arch}</span>
                         </div>
                       ))}
                     </div>
@@ -1227,17 +734,7 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
                 </div>
 
                 {project.verifiedMetrics && (
-                  <div
-                    style={{
-                      paddingTop: "14px",
-                      borderTop: "1px solid #1a2536",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      color: "#8ca0b8",
-                    }}
-                  >
+                  <div className="pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-mono tabular-nums text-content-muted">
                     <span>{project.verifiedMetrics.commits} Verified Commits</span>
                     <span>{(project.verifiedMetrics.loc || 0).toLocaleString()} Verified LOC</span>
                   </div>
@@ -1247,67 +744,35 @@ export const PublicTwinView: React.FC<PublicTwinViewProps> = ({
           </div>
         </section>
 
-        {/* BOTTOM VIRAL CALL TO ACTION */}
-        <section
-          style={{
-            background: "radial-gradient(ellipse at 50% 50%, #17243c 0%, #0d121c 100%)",
-            border: "1px solid #2a3c5a",
-            borderRadius: "16px",
-            padding: "46px 32px",
-            textAlign: "center",
-            marginTop: "52px",
-          }}
-        >
-          <div
-            style={{
-              color: "#9db5ff",
-              fontSize: "13px",
-              fontWeight: 600,
-              marginBottom: "10px",
-            }}
-          >
+        {/* Bottom Call to Action */}
+        <section className="bg-surface-canvas border border-border-subtle rounded-lg p-8 sm:p-10 text-center shadow-card">
+          <div className="text-xs font-medium text-brand-blue mb-2">
             Proof-of-Work Platform for Engineers
           </div>
-          <h2
-            style={{
-              margin: "0 0 14px",
-              fontSize: "30px",
-              fontWeight: 600,
-              letterSpacing: "-0.04em",
-              color: "#fff",
-            }}
-          >
+          <h2 className="text-2xl font-semibold tracking-tight text-content-primary mb-3">
             Looking to Hire or Verify Your Own Skills?
           </h2>
-          <p
-            style={{
-              margin: "0 auto 26px",
-              color: "#a3b3cc",
-              fontSize: "16px",
-              maxWidth: "620px",
-              lineHeight: "1.65",
-            }}
-          >
+          <p className="text-sm text-content-secondary max-w-xl mx-auto leading-relaxed mb-6">
             SkillTwin backs technical resumes with tangible code proof from GitHub, interactive recruiter
             matching, and realistic interview simulations.
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center", gap: "14px", flexWrap: "wrap" }}>
-            <button
+          <div className="flex justify-center gap-3 flex-wrap">
+            <Button
+              variant="primary"
+              size="lg"
+              icon={<Zap size={16} strokeWidth={1.5} />}
               onClick={() => onNavigate("signup")}
-              className="primary-button"
-              style={{ padding: "13px 26px", fontSize: "15px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "8px" }}
             >
-              <Zap size={16} strokeWidth={1.5} />
-              <span>Create Your Free Verified Twin</span>
-            </button>
-            <button
+              Create Your Free Verified Twin
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
               onClick={handleCopyLink}
-              className="outline-button"
-              style={{ padding: "13px 22px", fontSize: "15px", fontWeight: 600 }}
             >
               Share This Dossier
-            </button>
+            </Button>
           </div>
         </section>
       </main>
