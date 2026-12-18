@@ -63,7 +63,7 @@ export const BulletDiffCard: React.FC<BulletDiffCardProps> = ({
         flexDirection: "column",
         gap: "14px",
         opacity: status === "rejected" ? 0.65 : 1,
-        transition: "all 0.15s ease",
+        transition: "opacity 150ms ease, border-color 150ms ease",
       }}
     >
       {/* Header */}
@@ -131,7 +131,7 @@ export const BulletDiffCard: React.FC<BulletDiffCardProps> = ({
                 background:
                   status === "accepted" ? "var(--color-match)" : "rgba(16, 185, 129, 0.08)",
                 color: status === "accepted" ? "#ffffff" : "var(--color-match)",
-                transition: "all 0.15s ease",
+                transition: "background-color 150ms ease, color 150ms ease, border-color 150ms ease",
               }}
             >
               <Check size={12} />
@@ -156,7 +156,7 @@ export const BulletDiffCard: React.FC<BulletDiffCardProps> = ({
                 background:
                   status === "rejected" ? "var(--bg-subtle)" : "transparent",
                 color: status === "rejected" ? "var(--text-muted)" : "var(--text-secondary)",
-                transition: "all 0.15s ease",
+                transition: "background-color 150ms ease, color 150ms ease, border-color 150ms ease",
               }}
             >
               <X size={12} />

@@ -202,7 +202,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
               </span>
               <div className="w-24 bg-slate-200 rounded-full h-2">
                 <div
-                  className="bg-blue-600 h-2 rounded-full transition-all"
+                  className="bg-blue-600 h-2 rounded-full"
                   style={{
                     width: `${Math.round(
                       (session.exchanges.length / Math.max(1, session.totalSteps)) * 100

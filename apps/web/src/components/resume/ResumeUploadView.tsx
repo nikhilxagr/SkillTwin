@@ -187,7 +187,7 @@ export const ResumeUploadView: React.FC<ResumeUploadViewProps> = ({
             </span>
           </div>
           <div className="w-full bg-blue-100 rounded-full h-1.5 overflow-hidden">
-            <div className="bg-brand-blue h-1.5 rounded-full animate-pulse" style={{ width: "65%" }} />
+            <div className="bg-brand-blue h-1.5 rounded-full" style={{ width: "65%" }} />
           </div>
           <div className="text-xs text-content-secondary flex justify-between">
             <span>Extracting canonical skills & validating schema...</span>

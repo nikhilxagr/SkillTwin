@@ -439,7 +439,7 @@ export const LatexStudioView: React.FC<LatexStudioViewProps> = ({
             <button
               onClick={handleCompile}
               disabled={isCompiling || !texCode.trim()}
-              className="px-4 py-1.5 bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold rounded-lg shadow-sm transition-all flex items-center gap-1.5 disabled:opacity-50"
+              className="px-4 py-1.5 bg-brand-blue hover:bg-brand-blue-hover text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center gap-1.5 disabled:opacity-50"
               data-testid="compile-latex-btn"
             >
               {isCompiling ? (
@@ -490,7 +490,7 @@ export const LatexStudioView: React.FC<LatexStudioViewProps> = ({
 
             <button
               onClick={() => handleTemplateChange("jakes-resume")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                 templateId === "jakes-resume"
                   ? "bg-blue-600 text-white shadow-sm"
                   : "bg-slate-100 hover:bg-slate-200 text-content-secondary"

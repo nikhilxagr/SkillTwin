@@ -206,7 +206,7 @@ ${bp.resumeBulletPoints.map((b) => `- ${b}`).join("\n")}
           return (
             <div
               key={project.id}
-              className="bg-white border-2 border-slate-200 hover:border-blue-300 rounded-lg p-6 shadow-sm flex flex-col gap-5 transition-all"
+              className="bg-white border-2 border-slate-200 hover:border-blue-300 rounded-lg p-6 shadow-sm flex flex-col gap-5 transition-colors"
               data-testid={`project-card-${project.id}`}
             >
               {/* Top Bar: Title, Difficulty, Duration */}

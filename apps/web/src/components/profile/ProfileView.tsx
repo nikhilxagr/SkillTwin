@@ -441,7 +441,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
       {/* Public Verified Twin Dossier & Handle (Feature 1) */}
       <div
-        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm transition-all"
+        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm"
         data-testid="public-twin-settings-card"
       >
         {/* Card Header */}
@@ -937,7 +937,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   ) : (
                     <a
                       href={getOAuthLinkUrl(item.id)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 px-3.5 py-2 rounded-lg shadow-2xs transition-all"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 px-3.5 py-2 rounded-lg shadow-2xs transition-colors"
                       data-testid={`connect-provider-${item.id}-btn`}
                     >
                       <Link2 size={14} className="text-brand-blue" />

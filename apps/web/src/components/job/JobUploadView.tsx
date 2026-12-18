@@ -224,7 +224,7 @@ export const JobUploadView: React.FC<JobUploadViewProps> = ({
                     textAlign: "center",
                     cursor: "pointer",
                     background: dragActive ? "var(--bg-hover)" : "var(--bg-canvas)",
-                    transition: "all 0.2s ease",
+                    transition: "border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
                   <input
