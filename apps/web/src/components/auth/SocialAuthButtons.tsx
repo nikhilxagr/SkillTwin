@@ -73,7 +73,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({ mode = "lo
           type="button"
           onClick={() => handleRedirect("google")}
           disabled={disabled}
-          className="w-full h-11 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 hover:border-slate-400 rounded-xl text-sm font-semibold text-slate-800 transition-all flex items-center justify-center gap-3 shadow-2xs hover:shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-11 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 hover:border-slate-400 rounded-xl text-sm font-semibold text-slate-800 transition-colors flex items-center justify-center gap-3 shadow-2xs hover:shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           data-testid="oauth-google-btn"
         >
           <GoogleLogo className="w-5 h-5 shrink-0" />
@@ -85,7 +85,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({ mode = "lo
           type="button"
           onClick={() => handleRedirect("linkedin")}
           disabled={disabled}
-          className="w-full h-11 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 hover:border-slate-400 rounded-xl text-sm font-semibold text-slate-800 transition-all flex items-center justify-center gap-3 shadow-2xs hover:shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-11 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 hover:border-slate-400 rounded-xl text-sm font-semibold text-slate-800 transition-colors flex items-center justify-center gap-3 shadow-2xs hover:shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           data-testid="oauth-linkedin-btn"
         >
           <LinkedinLogo className="w-5 h-5 shrink-0" />
@@ -97,7 +97,7 @@ export const SocialAuthButtons: React.FC<SocialAuthButtonsProps> = ({ mode = "lo
           type="button"
           onClick={() => handleRedirect("github")}
           disabled={disabled}
-          className="w-full h-11 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 hover:border-slate-400 rounded-xl text-sm font-semibold text-slate-800 transition-all flex items-center justify-center gap-3 shadow-2xs hover:shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-11 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 hover:border-slate-400 rounded-xl text-sm font-semibold text-slate-800 transition-colors flex items-center justify-center gap-3 shadow-2xs hover:shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           data-testid="oauth-github-btn"
         >
           <GithubLogo className="w-5 h-5 shrink-0" />

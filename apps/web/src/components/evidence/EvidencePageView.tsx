@@ -117,7 +117,7 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
 
           <div className="flex items-center gap-2 self-start md:self-auto">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               Authorized API Mode (No Scraping)
             </span>
           </div>
@@ -321,7 +321,7 @@ export const EvidencePageView: React.FC<EvidencePageViewProps> = ({
           {repositories.map((repo) => (
             <div
               key={repo.name}
-              className={`border rounded-lg p-4 transition-all cursor-pointer ${
+              className={`border rounded-lg p-4 transition-colors cursor-pointer ${
                 selectedRepo === repo.name
                   ? "border-brand-blue bg-blue-50/30 shadow-sm"
                   : "border-border-subtle hover:border-slate-300 bg-white"

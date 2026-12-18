@@ -207,7 +207,7 @@ export const VerifyEmailView: React.FC<VerifyEmailViewProps> = ({
             <div className="pt-2">
               <button
                 onClick={() => onNavigate("login")}
-                className="w-full py-2.5 px-4 bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-2"
                 data-testid="verified-login-btn"
               >
                 <span>Continue to Sign In</span>
@@ -300,7 +300,7 @@ export const VerifyEmailView: React.FC<VerifyEmailViewProps> = ({
               <button
                 type="submit"
                 disabled={verifying || otp.length !== 6 || !email.trim()}
-                className="w-full py-2.5 px-4 bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-2.5 px-4 bg-brand-blue hover:bg-brand-blue-hover text-white text-sm font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {verifying ? (
                   <>

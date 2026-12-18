@@ -265,7 +265,7 @@ export const GapAnalysisView: React.FC<GapAnalysisViewProps> = ({
             borderRadius: "8px",
             border: selectedFilter === "MATCH" ? "2px solid #10b981" : "1px solid rgba(16, 185, 129, 0.25)",
             cursor: "pointer",
-            transition: "all 0.15s ease",
+            transition: "border-color 0.15s ease",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#16a34a", fontSize: "12px", fontWeight: 600 }}>
