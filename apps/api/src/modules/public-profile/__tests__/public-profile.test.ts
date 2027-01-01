@@ -334,4 +334,81 @@ describe("Feature 1: Public 'Verified Twin' Recruiter Dossier & JD Matcher API",
     expect(mergedSkillTwin.liveUrl).toBe("https://yourskilltwin.vercel.app");
     expect(mergedSkillTwin.stars).toBe(18);
   });
+
+  it("persists GitHub snapshot to MongoDB and falls back to stored snapshot + skips empty Redis lock on 403", async () => {
+    await createTestUser({
+      githubUsername: "nikhilxagr",
+    });
+
+    // First load succeeds -> persists snapshot on UserDoc in MongoDB
+    const firstRes = await request(app).get("/api/v1/public/twin/nikhil?refresh=1");
+    expect(firstRes.status).toBe(200);
+    expect(firstRes.body.profile.verifiedBadges.totalRepositoriesAnalyzed).toBe(40);
+    expect(firstRes.body.profile.verifiedBadges.totalLinesOfCode).toBe(112450);
+
+    // Simulate production rate limit where fetchPublicProfileSnapshot returns null
+    vi.spyOn(githubService, "fetchPublicProfileSnapshot").mockResolvedValueOnce(null);
+
+    const fallbackRes = await request(app).get("/api/v1/public/twin/nikhil?refresh=1");
+    expect(fallbackRes.status).toBe(200);
+    expect(fallbackRes.body.profile.verifiedBadges.totalRepositoriesAnalyzed).toBe(40);
+    expect(fallbackRes.body.profile.verifiedBadges.totalLinesOfCode).toBe(112450);
+
+    // When a brand-new user with no stored snapshot hits a transient 0-repo response, controller skips caching it
+    await createTestUser({
+      _id: "usr-empty-gh",
+      clerkId: "user_clerk_empty_gh",
+      username: "emptygh",
+      email: "empty@skilltwin.dev",
+      githubUsername: "ratelimiteduser",
+      publicSettings: {
+        username: "emptygh",
+        isPublic: true,
+        githubUrl: "https://github.com/ratelimiteduser",
+      },
+    });
+
+    vi.spyOn(githubService, "fetchPublicProfileSnapshot").mockResolvedValueOnce(null);
+    const miss1 = await request(app).get("/api/v1/public/twin/emptygh");
+    expect(miss1.status).toBe(200);
+    expect(miss1.headers["x-cache"]).toBe("MISS");
+    expect(miss1.body.profile.verifiedBadges.totalRepositoriesAnalyzed).toBe(0);
+
+    vi.spyOn(githubService, "fetchPublicProfileSnapshot").mockResolvedValueOnce(null);
+    const miss2 = await request(app).get("/api/v1/public/twin/emptygh");
+    expect(miss2.headers["x-cache"]).toBe("MISS");
+  });
+
+  it("falls back to github.com HTML repositories tab when api.github.com returns 403 rate-limit", async () => {
+    vi.restoreAllMocks();
+    const sampleHtml = `
+      <a href="/nikhilxagr?tab=repositories" data-tab-item="repositories">
+        Repositories <span title="40" class="Counter">40</span>
+      </a>
+      <ul>
+        <li itemprop="owns" class="public source">
+          <h3><a href="/nikhilxagr/SkillTwin" itemprop="name codeRepository">SkillTwin</a></h3>
+          <p itemprop="description">Evidence platform</p>
+          <span itemprop="programmingLanguage">TypeScript</span>
+          <a href="/nikhilxagr/SkillTwin/stargazers">12</a>
+        </li>
+      </ul>
+    `;
+
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (input: any) => {
+      const url = String(input);
+      if (url.includes("api.github.com")) {
+        return new Response("API rate limit exceeded", { status: 403 });
+      }
+      return new Response(sampleHtml, { status: 200, headers: { "content-type": "text/html" } });
+    });
+
+    const snapshot = await githubService.fetchPublicProfileSnapshot("nikhilxagr", "dummy-bypass-cache");
+    expect(fetchMock).toHaveBeenCalled();
+    expect(snapshot).not.toBeNull();
+    expect(snapshot!.totalRepositories).toBe(40);
+    expect(snapshot!.featuredProjects[0].name).toBe("SkillTwin");
+    expect(snapshot!.featuredProjects[0].stars).toBe(12);
+    expect(snapshot!.skills[0].name).toBe("TypeScript");
+  });
 });

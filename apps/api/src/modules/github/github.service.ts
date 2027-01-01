@@ -755,9 +755,157 @@ export class GithubService {
     return summary;
   }
 
+  private decodeHtmlEntities(input: string): string {
+    return input
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /**
+   * Parses GitHub's public repositories HTML (`https://github.com/:user?tab=repositories`)
+   * as a rate-limit-free fallback when `api.github.com` throttles shared hosting IPs (403/429).
+   */
+  private parsePublicRepositoriesHtml(
+    html: string,
+    cleanUsername: string
+  ): PublicGitHubSnapshot | null {
+    if (!html || !html.includes("codeRepository")) {
+      return null;
+    }
+
+    const counterMatch =
+      html.match(/tab=repositories[^>]*>[\s\S]{0,400}?class="Counter[^"]*"[^>]*>(?:<[^>]+>)*\s*([\d,]+)/i) ||
+      html.match(/Repositories\s*<\/span>\s*<span[^>]*class="Counter[^"]*"[^>]*>([\d,]+)/i);
+    const counterTotal = counterMatch ? Number(counterMatch[1].replace(/,/g, "")) || 0 : 0;
+
+    const liBlocks = html.match(/<li\b[^>]*itemprop="owns"[^>]*>[\s\S]*?<\/li>/gi) || [];
+    const parsedRepos: Array<{
+      name: string;
+      description: string;
+      language: string | null;
+      stars: number;
+      repoUrl: string;
+    }> = [];
+
+    for (const block of liBlocks) {
+      if (/\bpublic\s+fork\b/i.test(block) || /Forked from/i.test(block)) {
+        continue;
+      }
+
+      const nameMatch = block.match(/<a[^>]*itemprop="name codeRepository"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i) ||
+        block.match(/<a[^>]*href="([^"]+)"[^>]*itemprop="name codeRepository"[^>]*>([\s\S]*?)<\/a>/i);
+      if (!nameMatch) continue;
+
+      const repoPath = nameMatch[1].trim();
+      const repoName = this.decodeHtmlEntities(nameMatch[2].replace(/<[^>]+>/g, ""));
+      if (!repoName) continue;
+
+      const descMatch = block.match(/<p[^>]*itemprop="description"[^>]*>([\s\S]*?)<\/p>/i);
+      const description = descMatch
+        ? this.decodeHtmlEntities(descMatch[1].replace(/<[^>]+>/g, ""))
+        : "Public GitHub repository";
+
+      const langMatch = block.match(/<span[^>]*itemprop="programmingLanguage"[^>]*>([\s\S]*?)<\/span>/i);
+      const language = langMatch
+        ? this.decodeHtmlEntities(langMatch[1].replace(/<[^>]+>/g, ""))
+        : null;
+
+      const starsMatch = block.match(/<a[^>]*href="[^"]*\/stargazers"[^>]*>([\s\S]*?)<\/a>/i);
+      const starsRaw = starsMatch ? starsMatch[1].replace(/<[^>]+>/g, "").replace(/,/g, "").trim() : "0";
+      const stars = /^\d+$/.test(starsRaw) ? Number(starsRaw) : 0;
+
+      parsedRepos.push({
+        name: repoName,
+        description: description || "Public GitHub repository",
+        language: language || null,
+        stars,
+        repoUrl: repoPath.startsWith("http") ? repoPath : `https://github.com${repoPath}`,
+      });
+    }
+
+    const totalRepositories = Math.max(counterTotal, parsedRepos.length);
+    if (totalRepositories === 0 && parsedRepos.length === 0) {
+      return null;
+    }
+
+    const ranked = [...parsedRepos].sort((a, b) => b.stars - a.stars);
+    const featuredProjects: PublicFeaturedProject[] = ranked.slice(0, 4).map((repo) => ({
+      name: repo.name,
+      description: repo.description,
+      languages: repo.language ? [repo.language] : ["Code"],
+      repoUrl: repo.repoUrl,
+      stars: repo.stars,
+      architectureHighlights: repo.stars > 0 ? [`${repo.stars} GitHub ${repo.stars === 1 ? "star" : "stars"}`] : [],
+    }));
+
+    const langCounts = new Map<string, number>();
+    for (const repo of parsedRepos) {
+      if (repo.language) {
+        langCounts.set(repo.language, (langCounts.get(repo.language) || 0) + 1);
+      }
+    }
+
+    const totalTagged = Array.from(langCounts.values()).reduce((a, b) => a + b, 0) || 1;
+    const languageBreakdown = Array.from(langCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([language, count]) => ({
+        language,
+        percentage: Math.max(1, Math.round((count / totalTagged) * 100)),
+      }));
+
+    const skills: PublicVerifiedSkill[] = languageBreakdown.map((item) => {
+      const repoCount = langCounts.get(item.language) || 1;
+      return {
+        name: item.language,
+        category: "core",
+        level: item.percentage >= 25 ? "advanced" : "intermediate",
+        verifiedByGithub: true,
+        evidenceSnippet: `Verified across public GitHub repositories (${repoCount} ${repoCount === 1 ? "repository" : "repositories"})`,
+      };
+    });
+
+    return {
+      username: cleanUsername,
+      totalRepositories,
+      totalLinesOfCode: 0,
+      featuredProjects,
+      languageBreakdown,
+      skills,
+    };
+  }
+
+  private async fetchPublicHtmlProfileSnapshot(
+    cleanUsername: string
+  ): Promise<PublicGitHubSnapshot | null> {
+    try {
+      const res = await fetch(
+        `https://github.com/${encodeURIComponent(cleanUsername)}?tab=repositories`,
+        {
+          headers: {
+            "User-Agent": "Mozilla/5.0 (compatible; SkillTwin/1.0)",
+            Accept: "text/html,application/xhtml+xml",
+          },
+          signal: AbortSignal.timeout(6500),
+        }
+      );
+      if (!res.ok) return null;
+      const html = await res.text();
+      return this.parsePublicRepositoriesHtml(html, cleanUsername);
+    } catch {
+      return null;
+    }
+  }
+
   /**
    * Fetches real repository counts, code volume (converted from actual GitHub language byte counts),
-   * starred projects, and language breakdown for a user's Public Twin Dossier. Cached in Redis.
+   * starred projects, and language breakdown for a user's Public Twin Dossier. Cached in Redis
+   * with a stale-backup and public HTML fallback so shared hosting IPs never degrade to 0 repos.
    */
   async fetchPublicProfileSnapshot(
     rawUsername: string,
@@ -771,11 +919,14 @@ export class GithubService {
       .trim();
     if (!clean) return null;
 
-    const effectiveToken = token?.trim() || process.env.GITHUB_TOKEN?.trim() || "";
+    const customToken = token?.trim() || "";
+    const effectiveToken = customToken || process.env.GITHUB_TOKEN?.trim() || "";
     const cacheKey = `github:public-snapshot:v1:${clean.toLowerCase()}`;
-    if (!effectiveToken) {
+    const staleCacheKey = `github:public-snapshot:stale:v1:${clean.toLowerCase()}`;
+
+    if (!customToken) {
       const cached = await cacheService.getJson<PublicGitHubSnapshot>(cacheKey);
-      if (cached) return cached;
+      if (cached && cached.totalRepositories > 0) return cached;
     }
 
     const headers: Record<string, string> = {
@@ -790,25 +941,33 @@ export class GithubService {
       const [profileRes, reposRes] = await Promise.all([
         fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`, {
           headers,
-          signal: AbortSignal.timeout(2500),
+          signal: AbortSignal.timeout(6500),
         }),
         fetch(
           `https://api.github.com/users/${encodeURIComponent(clean)}/repos?sort=pushed&per_page=100`,
           {
             headers,
-            signal: AbortSignal.timeout(2500),
+            signal: AbortSignal.timeout(6500),
           }
         ),
       ]);
 
       if (!profileRes.ok || !reposRes.ok) {
-        return null;
+        if (!customToken) {
+          const stale = await cacheService.getJson<PublicGitHubSnapshot>(staleCacheKey);
+          if (stale && stale.totalRepositories > 0) return stale;
+        }
+        return await this.fetchPublicHtmlProfileSnapshot(clean);
       }
 
       const profile = (await profileRes.json()) as any;
       const rawRepos = (await reposRes.json()) as any[];
       if (!profile?.login || !Array.isArray(rawRepos)) {
-        return null;
+        if (!customToken) {
+          const stale = await cacheService.getJson<PublicGitHubSnapshot>(staleCacheKey);
+          if (stale && stale.totalRepositories > 0) return stale;
+        }
+        return await this.fetchPublicHtmlProfileSnapshot(clean);
       }
 
       const ownRepos = rawRepos.filter((r) => !r.fork);
@@ -821,13 +980,13 @@ export class GithubService {
         return new Date(b.pushed_at || 0).getTime() - new Date(a.pushed_at || 0).getTime();
       });
 
-      const topForLanguageAudit = rankedRepos.slice(0, 6);
+      const topForLanguageAudit = rankedRepos.slice(0, 12);
       const langResponses = await Promise.allSettled(
         topForLanguageAudit.map(async (repo) => {
           const fullName = repo.full_name || `${clean}/${repo.name}`;
           const res = await fetch(`https://api.github.com/repos/${fullName}/languages`, {
             headers,
-            signal: AbortSignal.timeout(2000),
+            signal: AbortSignal.timeout(4500),
           });
           if (!res.ok) return { id: repo.id, langs: {} as Record<string, number> };
           const langs = (await res.json()) as Record<string, number>;
@@ -937,12 +1096,17 @@ export class GithubService {
         skills,
       };
 
-      if (!effectiveToken) {
-        await cacheService.setJson(cacheKey, snapshot, 900);
+      if (!customToken && totalRepositories > 0) {
+        await cacheService.setJson(cacheKey, snapshot, 3600);
+        await cacheService.setJson(staleCacheKey, snapshot, 604800);
       }
       return snapshot;
     } catch {
-      return null;
+      if (!customToken) {
+        const stale = await cacheService.getJson<PublicGitHubSnapshot>(staleCacheKey);
+        if (stale && stale.totalRepositories > 0) return stale;
+      }
+      return await this.fetchPublicHtmlProfileSnapshot(clean);
     }
   }
 

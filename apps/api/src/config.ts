@@ -21,6 +21,7 @@ const managedKeys = [
   "WEB_ORIGIN",
   "GEMINI_API_KEY",
   "GEMINI_APIKEY",
+  "GITHUB_TOKEN",
   "MONGODB_URI",
   "CLERK_PUBLISHABLE_KEY",
   "VITE_CLERK_PUBLISHABLE_KEY",
@@ -77,6 +78,7 @@ const environmentSchema = z.object({
     .default("http://localhost:5173")
     .transform((val) => val.replace(/\/+$/, "")),
   GEMINI_API_KEY: z.string().optional().default(""),
+  GITHUB_TOKEN: z.string().optional().default(""),
   MONGODB_URI: z.string().optional().default(""),
   CLERK_PUBLISHABLE_KEY: z.string().optional().default(""),
   CLERK_SECRET_KEY: z.string().optional().default(""),

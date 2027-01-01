@@ -6,7 +6,19 @@ import type {
   GapAnalysisReport,
   ResumeOptimizationReport,
   UserPublicSettings,
+  PublicFeaturedProject,
+  PublicVerifiedSkill,
 } from "@skilltwin/contracts";
+
+export interface PersistedGithubSnapshot {
+  username: string;
+  totalRepositories: number;
+  totalLinesOfCode: number;
+  featuredProjects: PublicFeaturedProject[];
+  languageBreakdown: Array<{ language: string; percentage: number }>;
+  skills: PublicVerifiedSkill[];
+  syncedAt?: Date | string;
+}
 
 export interface UserDoc {
   _id: string;
@@ -18,6 +30,7 @@ export interface UserDoc {
   emailVerifiedAt: Date | null;
   avatarUrl: string;
   githubUsername?: string;
+  githubSnapshot?: PersistedGithubSnapshot;
   profile: {
     headline: string;
     targetRole: string;

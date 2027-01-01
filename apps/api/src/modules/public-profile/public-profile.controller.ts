@@ -60,9 +60,26 @@ publicRouter.get("/twin/:username", publicRateLimiter, async (req: Request, res:
       return;
     }
 
-    await cacheService.setJson(cacheKey, profile, 900);
+    const hasPendingGithubTelemetry =
+      Boolean(profile.socials.github) && profile.verifiedBadges.totalRepositoriesAnalyzed === 0;
+    const hasPartialGithubTelemetry =
+      Boolean(profile.socials.github) &&
+      profile.verifiedBadges.totalRepositoriesAnalyzed > 0 &&
+      profile.verifiedBadges.totalLinesOfCode === 0;
+
+    // Never lock a rate-limited / empty GitHub fetch into Redis for 15 minutes
+    if (!hasPendingGithubTelemetry) {
+      await cacheService.setJson(cacheKey, profile, hasPartialGithubTelemetry ? 60 : 900);
+    }
     res.setHeader("X-Cache", "MISS");
-    res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+    res.setHeader(
+      "Cache-Control",
+      hasPendingGithubTelemetry
+        ? "no-store"
+        : hasPartialGithubTelemetry
+        ? "public, max-age=30"
+        : "public, max-age=60, stale-while-revalidate=300"
+    );
     res.status(200).json({
       success: true,
       profile,

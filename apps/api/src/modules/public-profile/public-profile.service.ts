@@ -102,10 +102,66 @@ export class PublicProfileService {
         ? rawLatestReport
         : null;
 
-    const liveGithubSnapshot: PublicGitHubSnapshot | null =
+    const fetchedSnapshot: PublicGitHubSnapshot | null =
       settings.showGithubEvidence !== false && resolvedGithubHandle
         ? await githubService.fetchPublicProfileSnapshot(resolvedGithubHandle)
         : null;
+
+    // Fallback to persisted MongoDB snapshot if live GitHub REST calls are rate-limited in production
+    const storedSnapshot =
+      user.githubSnapshot &&
+      resolvedGithubHandle &&
+      user.githubSnapshot.username?.toLowerCase() === resolvedGithubHandle.toLowerCase()
+        ? user.githubSnapshot
+        : null;
+
+    let liveGithubSnapshot: PublicGitHubSnapshot | null = fetchedSnapshot;
+    if (settings.showGithubEvidence !== false && resolvedGithubHandle) {
+      if (!liveGithubSnapshot && storedSnapshot) {
+        liveGithubSnapshot = storedSnapshot;
+      } else if (
+        liveGithubSnapshot &&
+        storedSnapshot &&
+        liveGithubSnapshot.totalLinesOfCode === 0 &&
+        storedSnapshot.totalLinesOfCode > 0
+      ) {
+        liveGithubSnapshot = {
+          ...liveGithubSnapshot,
+          totalRepositories: Math.max(
+            liveGithubSnapshot.totalRepositories,
+            storedSnapshot.totalRepositories
+          ),
+          totalLinesOfCode: storedSnapshot.totalLinesOfCode,
+          languageBreakdown:
+            storedSnapshot.languageBreakdown.length > 0
+              ? storedSnapshot.languageBreakdown
+              : liveGithubSnapshot.languageBreakdown,
+          skills:
+            storedSnapshot.skills.length > 0 ? storedSnapshot.skills : liveGithubSnapshot.skills,
+        };
+      }
+
+      // Persist rich GitHub telemetry to MongoDB so shared-IP deployments always have verified metrics
+      const fetchedIsFreshRich =
+        fetchedSnapshot &&
+        fetchedSnapshot.totalRepositories > 0 &&
+        (fetchedSnapshot.totalLinesOfCode > 0 || !storedSnapshot || storedSnapshot.totalLinesOfCode === 0);
+      if (fetchedIsFreshRich) {
+        try {
+          await dbService.users.updateOne(
+            { _id: user._id },
+            {
+              githubSnapshot: {
+                ...fetchedSnapshot,
+                syncedAt: new Date(),
+              },
+            }
+          );
+        } catch {
+          // Non-fatal persistence skip
+        }
+      }
+    }
 
     // 5. Build verified skills list
     let skills: PublicVerifiedSkill[] = [];
